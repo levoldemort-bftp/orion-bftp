@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
-:root{--bg:#090e1a;--card:#11192c;--card2:#162038;--cy:#00e5ff;--gd:#f59e0b;--gn:#10b981;--rd:#ef4444;--txt:#e2e8f0;--mut:#94a3b8;--bd:#1e293b}
+:root{--bg:#090e1a;--card:#11192c;--card2:#162038;--cy:#00e5ff;--gd:#f59e0b;--gn:#10b981;--rd:#ef4444;--txt:#e2e8f0;--mut:#94a3b8;--bd:#233152}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{background:var(--bg);color:var(--txt);padding:12px;max-width:1100px;margin:0 auto}
 header{background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid var(--cy);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px;box-shadow:0 0 20px rgba(0,229,255,.15)}
@@ -18,40 +18,49 @@ header p{color:var(--gd);font-size:.82rem;margin-top:4px;font-weight:600}
 .tab.active{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(245,158,11,.15));border-color:var(--cy);color:#fff}
 .sec{display:none}.sec.active{display:block}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
-.box h2{font-size:.95rem;color:var(--gd);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.box h2{font-size:.95rem;color:var(--gd);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
 label{display:block;font-size:.74rem;color:var(--mut);margin-bottom:3px}
-input,select,textarea{width:100%;background:#0b1222;border:1px solid #293548;color:#fff;padding:8px;border-radius:8px;font-size:.88rem}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy)}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.pill{background:#0b1222;border:1px solid #293548;color:var(--mut);padding:6px 10px;border-radius:20px;font-size:.78rem;cursor:pointer;font-weight:600}
-.pill.on{background:rgba(0,229,255,.18);border-color:var(--cy);color:var(--cy)}
-.rbubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:6px}
-.rb{background:#0b1222;border:1px solid #293548;border-radius:10px;padding:7px;transition:.2s}
-.rb.filled{border-color:var(--cy);box-shadow:0 0 10px rgba(0,229,255,.2)}
-.rb label{font-weight:700;color:#cbd5e1;font-size:.73rem}
-.rb input{border:none;background:transparent;padding:4px 0;font-weight:700;font-size:.95rem;color:var(--cy)}
-.btn{width:100%;padding:11px;border:none;border-radius:10px;font-weight:800;font-size:.9rem;cursor:pointer;margin-top:8px;transition:.2s}
-.btn-cy{background:linear-gradient(90deg,#0284c7,#00e5ff);color:#04101d}
-.btn-gd{background:linear-gradient(90deg,#d97706,#f59e0b);color:#090e1a}
-.btn-rd{background:rgba(239,68,68,.2);border:1px solid var(--rd);color:#fca5a5;padding:5px 10px;font-size:.75rem;width:auto;margin:0}
-.mitem{background:var(--card2);border:1px solid #26334d;border-radius:9px;padding:9px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--bd);color:#fff;padding:8px 10px;border-radius:8px;font-size:.88rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cy)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:var(--card2);border:1px solid var(--bd);color:var(--mut);padding:6px 10px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer}
+.pill.active{background:rgba(0,229,255,.18);border-color:var(--cy);color:var(--cy)}
+.bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:6px}
+.bub{background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:7px 9px;transition:.2s}
+.bub.has-val{border-color:var(--cy);background:rgba(0,229,255,.1);box-shadow:0 0 10px rgba(0,229,255,.15)}
+.bub span{display:block;font-size:.74rem;font-weight:700;margin-bottom:4px}
+.bub input{padding:6px 8px;font-weight:700;text-align:right}
+.btn{width:100%;background:linear-gradient(135deg,#0284c7,#00e5ff);color:#05101f;border:none;padding:11px;border-radius:10px;font-weight:800;font-size:.92rem;cursor:pointer;margin-top:10px}
+.btn-gd{background:linear-gradient(135deg,#d97706,#fbbf24);color:#111}
+.btn-sm{padding:6px 10px;font-size:.75rem;border-radius:7px;width:auto;margin:0}
+.btn-rd{background:rgba(239,68,68,.2);border:1px solid var(--rd);color:#fca5a5}
+.m-item{background:var(--card2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m-info{font-size:.82rem}.m-sub{font-size:.73rem;color:var(--mut);margin-top:2px}
+.chk-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.chk{display:flex;align-items:center;gap:6px;font-size:.8rem;cursor:pointer}
+.chk input{width:auto}
 table{width:100%;border-collapse:collapse;font-size:.8rem}
-th,td{padding:7px 5px;border-bottom:1px solid var(--bd);text-align:left}
-th{color:var(--cy);font-size:.75rem}
-.ship-in{width:68px;padding:5px;text-align:center}
-.pos{color:var(--gn);font-weight:700}.neg{color:var(--rd);font-weight:700}.neu{color:var(--gd);font-weight:700}
-canvas{max-width:100%;border-radius:10px;background:#080d18;border:1px solid #293548}
-.tbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:720px){.tgrid{grid-template-columns:1fr}}
-.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;font-size:.75rem}
-.scard{background:#0b1222;border:1px solid #1e293b;border-radius:7px;padding:5px 7px;display:flex;justify-content:space-between}
-.podium{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:14px 0}
-.pod{flex:1;max-width:160px;background:var(--card2);border:1px solid var(--bd);border-radius:10px 10px 0 0;padding:10px 6px;text-align:center}
-.pod1{height:145px;border-color:var(--gd);background:linear-gradient(180deg,rgba(245,158,11,.22),var(--card2))}
-.pod2{height:118px;border-color:#94a3b8}
-.pod3{height:98px;border-color:#b45309}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--cy);font-size:.74rem}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--gn);font-weight:700}.neg{color:var(--rd);font-weight:700}
+canvas{max-width:100%;border-radius:10px;background:#070b14;border:1px solid var(--bd)}
+.trk-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;height:85px;align-items:end;background:#070b14;padding:8px 6px;border-radius:10px;border:1px solid var(--bd);margin-bottom:12px}
+.cbar{background:#1e293b;border-radius:3px 3px 0 0;min-height:6px;cursor:pointer;position:relative;transition:.15s}
+.cbar.pos-b{background:var(--gn)}.cbar.neg-b{background:var(--rd)}.cbar.sel{outline:2px solid var(--cy)}
+.trk-mid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:12px}
+.ship-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;font-size:.75rem}
+.ship-cell{background:var(--card2);padding:5px 7px;border-radius:6px;display:flex;justify-content:space-between}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pod-c{background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}
+.pod-1{border-color:#fbbf24;background:rgba(251,191,36,.12)}
+.pod-2{border-color:#cbd5e1;background:rgba(203,213,225,.08)}
+.pod-3{border-color:#d97706;background:rgba(217,119,6,.1)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+.badge{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);border-radius:9px;padding:8px;font-size:.78rem}
+.ess-sum{margin-top:8px;padding:7px 10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:8px;font-size:.8rem;color:#fcd34d;font-weight:700}
 </style>
 </head>
 <body>
@@ -59,569 +68,560 @@ canvas{max-width:100%;border-radius:10px;background:#080d18;border:1px solid #29
   <h1>🚀 ORION BILAN PRO [BFTP]</h1>
   <p>Brothers From The Past • Créé par Levoldemort • OGame Falcon</p>
 </header>
-
 <div class="tabs">
-  <button class="tab active" onclick="go(0,this)">1. Missions</button>
-  <button class="tab" onclick="go(1,this)">2. Flotte</button>
-  <button class="tab" onclick="go(2,this)">3. Bilan JPG</button>
-  <button class="tab" onclick="go(3,this)">4. Tracker</button>
-  <button class="tab" onclick="go(4,this)">5. Alliance</button>
+  <div class="tab active" onclick="goTab(0)">1. Missions</div>
+  <div class="tab" onclick="goTab(1)">2. Flotte</div>
+  <div class="tab" onclick="goTab(2)">3. Bilan JPG</div>
+  <div class="tab" onclick="goTab(3)">4. Tracker</div>
+  <div class="tab" onclick="goTab(4)">5. Alliance</div>
 </div>
 
-<!-- ONGLET 1 -->
-<div id="t0" class="sec active">
+<div class="sec active" id="sec0">
   <div class="box">
-    <h2>⚙ Profil & Production Mines / Jour</h2>
+    <h2><span>⚙ Profil & Production Mines / Jour</span></h2>
     <div class="grid">
-      <div><label>Pseudo</label><input id="pseudo" value="Levoldemort" oninput="saveCfg()"></div>
-      <div><label>Univers</label><input id="uni" value="Falcon" oninput="saveCfg()"></div>
-      <div><label>Mines Métal / jour (k/M/G)</label><input id="mm" value="2,42G" oninput="saveCfg()"></div>
-      <div><label>Mines Cristal / jour (k/M/G)</label><input id="mc" value="436M" oninput="saveCfg()"></div>
-      <div><label>Mines Deut / jour (k/M/G)</label><input id="md" value="1G" oninput="saveCfg()"></div>
-      <div><label>Carburant Scanner</label>
-        <select id="fuel" onchange="saveCfg()">
-          <option value="3">Deutérium (×3 MSU)</option>
-          <option value="1.5">Cristal (×1,5 MSU)</option>
-          <option value="1">Métal (×1 MSU)</option>
-          <option value="0">Nourriture FdV (0 coût)</option>
-        </select>
-      </div>
-      <div><label>Coût horaire ressource</label><input id="fcost" value="66.067" onfocus="zclr(this)" oninput="fmt(this);saveCfg()"></div>
-      <div><label>Prod. Lithium / heure</label><input id="lprod" value="141.320" onfocus="zclr(this)" oninput="fmt(this);saveCfg()"></div>
-      <div><label>Booster Ressources</label>
-        <select id="bres" onchange="saveCfg()">
-          <option>Aucun</option><option>+10 %</option><option>+20 %</option><option>+30 %</option><option selected>+40 %</option>
-        </select>
-      </div>
-      <div><label>Booster Vaisseaux</label>
-        <select id="bshp" onchange="saveCfg()">
-          <option>Aucun</option><option>+10 %</option><option>+20 %</option><option>+30 %</option><option selected>+40 %</option>
-        </select>
-      </div>
-      <div><label>Date du bilan</label><input type="date" id="bdate" onchange="loadDay()"></div>
+      <div><label>Pseudo</label><input id="pName" value="Levoldemort" oninput="saveCfg()"></div>
+      <div><label>Univers</label><input id="pUni" value="Falcon" oninput="saveCfg()"></div>
+      <div><label>Classe</label><select id="pClass" onchange="saveCfg()"><option>Collecteur</option><option selected>Explorateur</option><option>Général</option></select></div>
+      <div><label>Mines Métal / jour (k/M/G)</label><input id="mMet" value="2,42G" oninput="saveCfg()"></div>
+      <div><label>Mines Cristal / jour (k/M/G)</label><input id="mCri" value="436M" oninput="saveCfg()"></div>
+      <div><label>Mines Deut / jour (k/M/G)</label><input id="mDeu" value="1G" oninput="saveCfg()"></div>
+      <div><label>Carburant Scanner</label><select id="liFuel" onchange="saveCfg()"><option value="deut">Deutérium (×3 MSU)</option><option value="cris">Cristal (×1,5 MSU)</option><option value="met">Métal (×1 MSU)</option><option value="food">Nourriture FdV (0 coût)</option></select></div>
+      <div><label>Coût horaire ressource</label><input id="liCostH" value="66.067" onfocus="zClr(this)" oninput="fmtIn(this);saveCfg()"></div>
+      <div><label>Prod. Lithium / heure</label><input id="liProdH" value="141.320" onfocus="zClr(this)" oninput="fmtIn(this);saveCfg()"></div>
+      <div><label>Booster Ressources</label><select id="bRes" onchange="saveCfg()"><option>Aucun</option><option>+10 %</option><option>+20 %</option><option>+30 %</option><option selected>+40 %</option></select></div>
+      <div><label>Booster Vaisseaux</label><select id="bShip" onchange="saveCfg()"><option>Aucun</option><option>+10 %</option><option>+20 %</option><option>+30 %</option><option selected>+40 %</option></select></div>
+      <div><label>Date du bilan</label><input type="date" id="curDate" onchange="loadDay()"></div>
     </div>
-    <div class="pills" style="margin-top:8px">
-      <label class="pill on"><input type="checkbox" id="chkLi" checked onchange="saveCfg()" style="width:auto;margin-right:5px">Prod. Lithium Boostée</label>
-      <label class="pill on"><input type="checkbox" id="chkOrdi" checked onchange="saveCfg()" style="width:auto;margin-right:5px">Ordi. Anomalies actif</label>
+    <div class="chk-row">
+      <label class="chk"><input type="checkbox" id="chkLi2" checked onchange="saveCfg()"> Prod. Lithium Boostée</label>
+      <label class="chk"><input type="checkbox" id="chkOrd" checked onchange="saveCfg()"> Ordi. Anomalies actif</label>
     </div>
   </div>
 
   <div class="box">
-    <h2>🔍 Essais de Recherche d'Anomalies (Scans)</h2>
+    <h2><span>🔍 Essais de Recherche d'Anomalies (Scans)</span></h2>
     <div class="grid">
-      <div><label>Nombre d'essais / scans</label><input id="scans" value="0" onfocus="zclr(this)" oninput="fmt(this);updScans()"></div>
-      <div><label>Coût unitaire par essai (Lithium)</label><input id="scancost" value="0" onfocus="zclr(this)" oninput="fmt(this);updScans()"></div>
+      <div><label>Nombre d'essais / scans</label><input id="scanCnt" value="0" onfocus="zClr(this)" oninput="fmtIn(this);updEss()"></div>
+      <div><label>Coût unitaire par essai (Lithium)</label><input id="scanUnit" value="0" onfocus="zClr(this)" oninput="fmtIn(this);updEss()"></div>
     </div>
-    <div id="scanSum" style="margin-top:6px;font-size:.8rem;color:var(--gd);font-weight:700">Total Essais : 0 Li (Coût : 0 MSU)</div>
+    <div class="ess-sum" id="essSummary">Total Essais : 0 Li (Coût : 0 MSU)</div>
   </div>
 
   <div class="box">
-    <h2>➕ Ajouter une Mission (Bulles de récompenses)</h2>
-    <div class="grid">
-      <div><label>Mode</label>
-        <div class="pills" id="pMode">
-          <span class="pill on" onclick="pick('pMode',this,'PvE')">PvE</span>
-          <span class="pill" onclick="pick('pMode',this,'PvP')">PvP</span>
-        </div>
-      </div>
-      <div><label>Type</label>
-        <div class="pills" id="pType">
-          <span class="pill on" onclick="pick('pType',this,'Livraison')">Livraison</span>
-          <span class="pill" onclick="pick('pType',this,'Combat')">Combat</span>
-        </div>
-      </div>
-      <div><label>Coût Lithium mission</label><input id="mlith" value="0" onfocus="zclr(this)" oninput="fmt(this)"></div>
+    <h2><span>➕ Ajouter une Mission (Bulles de récompenses)</span></h2>
+    <div class="grid" style="margin-bottom:8px">
+      <div><label>Mode</label><div class="pills" id="pMode"><div class="pill active" onclick="setPill('pMode',this)">PvE</div><div class="pill" onclick="setPill('pMode',this)">PvP</div></div></div>
+      <div><label>Type</label><div class="pills" id="pType"><div class="pill active" onclick="setPill('pType',this)">Livraison</div><div class="pill" onclick="setPill('pType',this)">Combat</div></div></div>
+      <div><label>Coût Lithium mission</label><input id="mLiCost" value="0" onfocus="zClr(this)" oninput="fmtIn(this)"></div>
     </div>
-    <label style="margin-top:6px">Récompenses collectées (remplis uniquement les bulles gagnées) :</label>
-    <div class="rbubbles">
-      <div class="rb"><label>⚙ Métal</label><input id="rM" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>💎 Cristal</label><input id="rC" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>🧪 Deutérium</label><input id="rD" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>🧬 XP FdV</label><input id="rXP" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>🏺 Artefacts</label><input id="rArt" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>📦 Objets / Items</label><input id="rObj" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>⚛ Antimatière</label><input id="rAM" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
-      <div class="rb"><label>⚡ Lithium Bonus</label><input id="rLi" value="0" onfocus="zclr(this)" oninput="fmt(this);glow(this)"></div>
+    <label>Récompenses collectées (remplis uniquement les bulles gagnées) :</label>
+    <div class="bubbles">
+      <div class="bub" id="b_met"><span style="color:#cbd5e1">⚙ Métal</span><input id="rMet" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_met')"></div>
+      <div class="bub" id="b_cri"><span style="color:#38bdf8">💎 Cristal</span><input id="rCri" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_cri')"></div>
+      <div class="bub" id="b_deu"><span style="color:#34d399">🧪 Deutérium</span><input id="rDeu" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_deu')"></div>
+      <div class="bub" id="b_xp"><span style="color:#c084fc">🧬 XP FdV</span><input id="rXp" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_xp')"></div>
+      <div class="bub" id="b_art"><span style="color:#fbbf24">🏺 Artefacts</span><input id="rArt" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_art')"></div>
+      <div class="bub" id="b_obj"><span style="color:#fb923c">📦 Objets / Items</span><input id="rObj" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_obj')"></div>
+      <div class="bub" id="b_am"><span style="color:#f472b6">⚛ Antimatière</span><input id="rAm" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_am')"></div>
+      <div class="bub" id="b_li"><span style="color:#22d3ee">⚡ Lithium Bonus</span><input id="rLi" value="0" onfocus="zClr(this)" oninput="fmtBub(this,'b_li')"></div>
     </div>
-    <button class="btn btn-cy" onclick="addMission()">➕ Ajouter au bilan du jour</button>
+    <button class="btn" onclick="addMission()">➕ Ajouter au bilan du jour</button>
   </div>
 
   <div class="box">
-    <h2><span id="mTitle">📋 Missions du jour (0)</span><button class="btn-rd" onclick="clearDay()">Vider le jour</button></h2>
+    <h2><span id="mListTitle">📋 Missions du jour (0)</span><button class="btn btn-sm btn-rd" onclick="clearDay()">Vider le jour</button></h2>
     <div id="mList"></div>
   </div>
 </div>
 
-<!-- ONGLET 2 -->
-<div id="t1" class="sec">
+<div class="sec" id="sec1">
   <div class="box">
-    <h2>🚀 Flotte Récupérée / Perdue (14 vaisseaux récupérables)</h2>
+    <h2><span>🚀 Flotte Récupérée / Perdue (14 vaisseaux récupérables)</span><span id="flotteTotBadge" style="color:var(--cy)">0 MSU</span></h2>
     <p style="font-size:.76rem;color:var(--mut);margin-bottom:8px">Saisis les quantités gagnées (+) et perdues (-) sur la journée. Valeur calculée automatiquement en MSU (3:2:1).</p>
-    <table>
-      <thead><tr><th>Vaisseau</th><th>Gagnés (+)</th><th>Perdus (-)</th><th>Valeur MSU</th></tr></thead>
-      <tbody id="shipBody"></tbody>
-    </table>
-    <div id="shipTot" style="margin-top:10px;font-weight:800;color:var(--cy);text-align:right">Total Flotte Nette : 0 MSU</div>
+    <table><thead><tr><th>Vaisseau</th><th class="num">Gagnés (+)</th><th class="num">Perdus (-)</th><th class="num">Valeur MSU</th></tr></thead><tbody id="shipBody"></tbody></table>
   </div>
 </div>
 
-<!-- ONGLET 3 -->
-<div id="t2" class="sec">
+<div class="sec" id="sec2">
   <div class="box">
-    <h2>🖼 Aperçu Bilan JPG Discord (Tableau & % Prod/Jour)</h2>
-    <canvas id="bCanvas" width="900" height="1050"></canvas>
-    <button class="btn btn-gd" onclick="dlJpg()">⬇ Télécharger l'image (.jpg) pour Discord</button>
+    <h2><span>🖼 Aperçu Bilan JPG Discord (Tableau & % Prod/Jour)</span><button class="btn btn-sm btn-gd" onclick="dlJpg()">⬇ Télécharger l'image (.jpg)</button></h2>
+    <div style="text-align:center"><canvas id="bilanCv" width="900" height="720"></canvas></div>
   </div>
 </div>
 
-<!-- ONGLET 4 -->
-<div id="t3" class="sec">
+<div class="sec" id="sec3">
   <div class="box">
-    <div class="tbar">
-      <div class="pills" id="tRange" style="margin:0">
-        <span class="pill" onclick="setRange('J',this)">J</span>
-        <span class="pill" onclick="setRange('S',this)">S</span>
-        <span class="pill on" onclick="setRange('M',this)">M</span>
-        <span class="pill" onclick="setRange('ALL',this)">ALL</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <button class="pill" onclick="shiftMonth(-1)">◀</button>
-        <strong id="tMonthLbl" style="color:var(--cy);font-size:.88rem">déc. 2026</strong>
-        <button class="pill" onclick="shiftMonth(1)">▶</button>
-      </div>
+    <div class="trk-bar">
+      <div class="pills" id="trkRange"><div class="pill active" onclick="setRange('J',this)">J</div><div class="pill" onclick="setRange('S',this)">S</div><div class="pill" onclick="setRange('M',this)">M</div><div class="pill" onclick="setRange('ALL',this)">ALL</div></div>
+      <div style="display:flex;align-items:center;gap:8px"><button class="btn btn-sm" onclick="shiftMonth(-1)">◀</button><strong id="trkMonthLbl" style="color:var(--cy);font-size:.88rem"></strong><button class="btn btn-sm" onclick="shiftMonth(1)">▶</button></div>
     </div>
-    <canvas id="barCanvas" width="960" height="230" onclick="pickBar(event)"></canvas>
-    <div class="tgrid" style="margin-top:10px">
-      <div class="box" style="margin:0"><h2>Parts des Gains (MSU)</h2><canvas id="pieCanvas" width="420" height="220"></canvas></div>
-      <div class="box" style="margin:0"><h2>Vaisseaux Récupérés / Perdus</h2><div class="sgrid" id="tShips"></div></div>
+    <div class="cal" id="trkCal"></div>
+    <div class="trk-mid">
+      <div class="box" style="margin:0"><h2 style="font-size:.82rem">Parts des Gains (MSU)</h2><div style="text-align:center"><canvas id="pieCv" width="260" height="190" style="border:none;background:transparent"></canvas></div></div>
+      <div class="box" style="margin:0"><h2 style="font-size:.82rem">Vaisseaux Récupérés / Perdus</h2><div class="ship-grid" id="trkShips"></div></div>
     </div>
-    <div style="overflow-x:auto;margin-top:10px">
-      <table>
-        <thead><tr><th>Catégorie</th><th>Missions</th><th>Métal</th><th>Cristal</th><th>Deutérium</th><th>MSU (3:2:1)</th><th>Lithium Net</th><th>Artefacts</th></tr></thead>
-        <tbody id="tTable"></tbody>
-      </table>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Catégorie</th><th class="num">Missions</th><th class="num">Métal</th><th class="num">Cristal</th><th class="num">Deutérium</th><th class="num">MSU (3:2:1)</th><th class="num">Lithium Net</th><th class="num">Artefacts</th></tr></thead><tbody id="trkTbl"></tbody></table>
     </div>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <button class="btn btn-cy" onclick="expJson()">⬇ Exporter Sauvegarde (.json)</button>
-      <button class="btn btn-gd" onclick="document.getElementById('impFile').click()">📂 Importer Sauvegarde (.json)</button>
-      <input type="file" id="impFile" accept=".json" style="display:none" onchange="impJson(event)">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn btn-sm" onclick="expJson()">⬇ Exporter Sauvegarde (.json)</button>
+      <label class="btn btn-sm btn-gd" style="cursor:pointer">📂 Importer Sauvegarde (.json)<input type="file" accept=".json" style="display:none" onchange="impJson(event)"></label>
     </div>
   </div>
 </div>
 
-<!-- ONGLET 5 -->
-<div id="t4" class="sec">
+<div class="sec" id="sec4">
   <div class="box">
-    <h2>🏆 Alliance Brothers From The Past [BFTP] — Code & Podium</h2>
-    <p style="font-size:.78rem;color:var(--mut);margin-bottom:6px">1. Partage ton bilan cumulé avec l'alliance :</p>
-    <button class="btn btn-cy" onclick="copyCode()">📋 Copier mon Code Bilan pour l'Alliance [BFTP]</button>
-    <p style="font-size:.78rem;color:var(--mut);margin:12px 0 6px">2. Colle les codes [ORION-BFT:...] ou [ORION-BFTP:...] des membres (1 par ligne) pour générer le Podium & les Trophées :</p>
+    <h2><span>🏆 Alliance Brothers From The Past [BFTP] — Code & Podium</span></h2>
+    <p style="font-size:.78rem;color:var(--mut);margin-bottom:8px">1. Partage ton bilan cumulé avec l'alliance :</p>
+    <button class="btn btn-gd" onclick="copyCode()">📋 Copier mon Code Bilan pour l'Alliance [BFTP]</button>
+    <p id="copyMsg" style="font-size:.76rem;color:var(--gn);margin-top:6px;text-align:center"></p>
+    <p style="font-size:.78rem;color:var(--mut);margin:12px 0 6px">2. Colle les codes [ORION-BFTP:...] des membres (1 par ligne) pour générer le Podium & les Trophées :</p>
     <textarea id="allyIn" rows="4" placeholder="[ORION-BFTP:...]"></textarea>
-    <button class="btn btn-gd" onclick="calcAlly()">🏆 Calculer le Classement & les Trophées [BFTP]</button>
-    <div id="allyOut" style="margin-top:12px"></div>
+    <button class="btn" onclick="calcAlliance()">🏆 Calculer le Classement & les Trophées [BFTP]</button>
+    <div id="allyOut"></div>
   </div>
 </div>
+
 <script>
 const SHIPS=[
-  ["Ch. léger",3000,1000,0],["Ch. lourd",6000,4000,0],["Croiseur",20000,7000,2000],
-  ["V. bataille",45000,15000,0],["Traqueur",30000,40000,15000],["Bombardier",50000,25000,15000],
-  ["Destructeur",60000,50000,15000],["Faucheur",85000,55000,20000],["Éclaireur",8000,15000,8000],
-  ["Petit transp.",2000,2000,0],["Grand transp.",6000,6000,0],["V. colo",10000,20000,10000],
-  ["Recycleur",10000,6000,2000],["Sonde",0,1000,0]
+  {id:'cl',n:'Ch. léger',s:'Ch. léger',m:3000,c:1000,d:0},
+  {id:'clo',n:'Ch. lourd',s:'Ch. lourd',m:6000,c:4000,d:0},
+  {id:'cr',n:'Croiseur',s:'Croiseur',m:20000,c:7000,d:2000},
+  {id:'vb',n:'V. bataille',s:'V. bataille',m:45000,c:15000,d:0},
+  {id:'tr',n:'Traqueur',s:'Traqueur',m:30000,c:40000,d:15000},
+  {id:'bo',n:'Bombardier',s:'Bombardier',m:50000,c:25000,d:15000},
+  {id:'de',n:'Destructeur',s:'Destructeur',m:60000,c:50000,d:15000},
+  {id:'fa',n:'Faucheur',s:'Faucheur',m:85000,c:55000,d:20000},
+  {id:'ec',n:'Éclaireur',s:'Éclaireur',m:8000,c:15000,d:8000},
+  {id:'pt',n:'Petit transp.',s:'Petit transp.',m:2000,c:2000,d:0},
+  {id:'gt',n:'Grand transp.',s:'Grand transp.',m:6000,c:6000,d:0},
+  {id:'vc',n:'V. colo',s:'V. colo',m:10000,c:20000,d:10000},
+  {id:'re',n:'Recycleur',s:'Recycleur',m:10000,c:6000,d:2000},
+  {id:'so',n:'Sonde',s:'Sonde',m:0,c:1000,d:0}
 ];
-const KEY="orion_bftp_v10";
-let DB=JSON.parse(localStorage.getItem(KEY)||"null")||{cfg:{},days:{}};
-let curMode="PvE",curType="Livraison",tRange="M",tMonth=new Date(),selDay="";
+const KEY='orion_bftp_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{cfg:{},days:{}};
+let trkMode='J',trkMonth=new Date();
 
-function num(v){
-  if(typeof v==="number")return v||0;
-  let s=String(v||"0").trim().toLowerCase().replace(/\s/g,"");
-  let mul=1;
-  if(s.endsWith("g")){mul=1e9;s=s.slice(0,-1);}
-  else if(s.endsWith("m")){mul=1e6;s=s.slice(0,-1);}
-  else if(s.endsWith("k")){mul=1e3;s=s.slice(0,-1);}
-  if(mul>1){s=s.replace(",",".");return Math.round((parseFloat(s)||0)*mul);}
-  return parseInt(s.replace(/[^0-9-]/g,""),10)||0;
+function msuShip(s){return s.m + s.c*1.5 + s.d*3;}
+function pNum(v){
+  if(typeof v==='number')return v;
+  let s=String(v||'0').trim().toLowerCase().replace(/\s/g,'');
+  let mult=1;
+  if(s.endsWith('g')){mult=1e9;s=s.slice(0,-1);}
+  else if(s.endsWith('m')){mult=1e6;s=s.slice(0,-1);}
+  else if(s.endsWith('k')){mult=1e3;s=s.slice(0,-1);}
+  if(mult>1) s=s.replace(',','.');
+  else s=s.replace(/\./g,'').replace(',','.');
+  return Math.round(parseFloat(s)*mult)||0;
 }
-function f(n){return Math.round(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
-function fs(n){
-  let a=Math.abs(n),sg=n<0?"-":(n>0?"+":"");
-  if(a>=1e9)return sg+(a/1e9).toFixed(2).replace(".",",")+" G";
-  if(a>=1e6)return sg+(a/1e6).toFixed(2).replace(".",",")+" M";
-  if(a>=1e3)return sg+(a/1e3).toFixed(1).replace(".",",")+" k";
+function fInt(n){return Math.round(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function fShort(n){
+  const a=Math.abs(n),sg=n<0?'-':'';
+  if(a>=1e9)return sg+(a/1e9).toFixed(2).replace('.',',')+' G';
+  if(a>=1e6)return sg+(a/1e6).toFixed(2).replace('.',',')+' M';
+  if(a>=1e3)return sg+(a/1e3).toFixed(1).replace('.',',')+' k';
   return sg+Math.round(a);
 }
-function zclr(el){if(el.value==="0")el.value="";}
-function fmt(el){
-  let raw=el.value.replace(/[^0-9]/g,"");
-  el.value=raw?parseInt(raw,10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"."):"0";
+function zClr(el){if(el.value==='0')el.value='';}
+function fmtIn(el){
+  let d=el.value.replace(/[^\d]/g,'');
+  el.value=d?fInt(parseInt(d,10)):'0';
 }
-function glow(el){el.parentElement.classList.toggle("filled",num(el.value)>0);}
-function pick(id,el,val){
-  document.querySelectorAll("#"+id+" .pill").forEach(p=>p.classList.remove("on"));
-  el.classList.add("on");
-  if(id==="pMode")curMode=val;else curType=val;
+function fmtBub(el,bid){
+  fmtIn(el);
+  const b=document.getElementById(bid);
+  if(pNum(el.value)>0)b.classList.add('has-val');else b.classList.remove('has-val');
 }
-function go(idx,el){
-  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-  document.querySelectorAll(".sec").forEach(s=>s.classList.remove("active"));
-  el.classList.add("active");
-  document.getElementById("t"+idx).classList.add("active");
-  if(idx===2)drawBilan();
-  if(idx===3)drawTracker();
+function setPill(gid,el){
+  document.querySelectorAll('#'+gid+' .pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
 }
-function todayStr(){
-  let d=new Date();
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function getPill(gid){
+  const a=document.querySelector('#'+gid+' .pill.active');
+  return a?a.textContent:'';
 }
-function getDay(dt){
-  if(!DB.days[dt])DB.days[dt]={missions:[],ships:SHIPS.map(()=>[0,0]),scans:0,scancost:0};
-  if(!DB.days[dt].ships||DB.days[dt].ships.length<14)DB.days[dt].ships=SHIPS.map(()=>[0,0]);
-  return DB.days[dt];
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(DB));}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
 function saveCfg(){
-  DB.cfg={
-    pseudo:document.getElementById("pseudo").value,
-    uni:document.getElementById("uni").value,
-    mm:document.getElementById("mm").value,
-    mc:document.getElementById("mc").value,
-    md:document.getElementById("md").value,
-    fuel:document.getElementById("fuel").value,
-    fcost:document.getElementById("fcost").value,
-    lprod:document.getElementById("lprod").value,
-    bres:document.getElementById("bres").value,
-    bshp:document.getElementById("bshp").value,
-    chkLi:document.getElementById("chkLi").checked,
-    chkOrdi:document.getElementById("chkOrdi").checked
+  db.cfg={
+    pName:document.getElementById('pName').value,
+    pUni:document.getElementById('pUni').value,
+    pClass:document.getElementById('pClass').value,
+    mMet:document.getElementById('mMet').value,
+    mCri:document.getElementById('mCri').value,
+    mDeu:document.getElementById('mDeu').value,
+    liFuel:document.getElementById('liFuel').value,
+    liCostH:document.getElementById('liCostH').value,
+    liProdH:document.getElementById('liProdH').value,
+    bRes:document.getElementById('bRes').value,
+    bShip:document.getElementById('bShip').value,
+    chkLi2:document.getElementById('chkLi2').checked,
+    chkOrd:document.getElementById('chkOrd').checked
   };
-  save();updScans();
+  save();updEss();renderAll();
 }
-function liToMsu(li){
-  let mult=parseFloat(DB.cfg.fuel||"3");
-  if(mult===0)return 0;
-  let fc=num(DB.cfg.fcost||66067),lp=num(DB.cfg.lprod||141320)||1;
-  return Math.round(li*(fc/lp)*mult);
+function loadCfg(){
+  const c=db.cfg||{};
+  ['pName','pUni','pClass','mMet','mCri','mDeu','liFuel','liCostH','liProdH','bRes','bShip'].forEach(k=>{
+    if(c[k]!==undefined)document.getElementById(k).value=c[k];
+  });
+  if(c.chkLi2!==undefined)document.getElementById('chkLi2').checked=c.chkLi2;
+  if(c.chkOrd!==undefined)document.getElementById('chkOrd').checked=c.chkOrd;
+  const td=new Date().toISOString().slice(0,10);
+  if(!document.getElementById('curDate').value)document.getElementById('curDate').value=td;
 }
-function updScans(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  let d=getDay(dt);
-  d.scans=num(document.getElementById("scans").value);
-  d.scancost=num(document.getElementById("scancost").value);
-  let totLi=d.scans*d.scancost;
-  document.getElementById("scanSum").textContent="Total Essais : "+f(totLi)+" Li (Coût : "+f(liToMsu(totLi))+" MSU)";
+function curD(){
+  const k=document.getElementById('curDate').value||new Date().toISOString().slice(0,10);
+  if(!db.days[k])db.days[k]={missions:[],ships:{},scans:{cnt:0,unit:0}};
+  if(!db.days[k].scans)db.days[k].scans={cnt:0,unit:0};
+  if(!db.days[k].ships)db.days[k].ships={};
+  return db.days[k];
+}
+function liUnitMsu(){
+  const fuel=document.getElementById('liFuel').value;
+  if(fuel==='food')return 0;
+  const cH=pNum(document.getElementById('liCostH').value);
+  const pH=pNum(document.getElementById('liProdH').value)||1;
+  const mult=fuel==='deut'?3:(fuel==='cris'?1.5:1);
+  return (cH/pH)*mult;
+}
+function updEss(){
+  const d=curD();
+  const cnt=pNum(document.getElementById('scanCnt').value);
+  const unit=pNum(document.getElementById('scanUnit').value);
+  d.scans={cnt,unit};
   save();
+  const totLi=cnt*unit;
+  const totMsu=Math.round(totLi*liUnitMsu());
+  document.getElementById('essSummary').textContent=`Total Essais : ${fInt(totLi)} Li (Coût : ${fInt(totMsu)} MSU)`;
 }
 function loadDay(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  selDay=dt;
-  let d=getDay(dt);
-  document.getElementById("scans").value=f(d.scans||0);
-  document.getElementById("scancost").value=f(d.scancost||0);
-  updScans();
+  const d=curD();
+  document.getElementById('scanCnt').value=fInt(d.scans.cnt||0);
+  document.getElementById('scanUnit').value=fInt(d.scans.unit||0);
+  updEss();
+  buildShips();
   renderMissions();
-  renderShips();
+  renderAll();
 }
 function addMission(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  let d=getDay(dt);
-  let m={
-    mode:curMode,type:curType,li:num(document.getElementById("mlith").value),
-    M:num(document.getElementById("rM").value),C:num(document.getElementById("rC").value),
-    D:num(document.getElementById("rD").value),XP:num(document.getElementById("rXP").value),
-    Art:num(document.getElementById("rArt").value),Obj:num(document.getElementById("rObj").value),
-    AM:num(document.getElementById("rAM").value),LiB:num(document.getElementById("rLi").value)
+  const d=curD();
+  const m={
+    mode:getPill('pMode'),
+    type:getPill('pType'),
+    liCost:pNum(document.getElementById('mLiCost').value),
+    met:pNum(document.getElementById('rMet').value),
+    cri:pNum(document.getElementById('rCri').value),
+    deu:pNum(document.getElementById('rDeu').value),
+    xp:pNum(document.getElementById('rXp').value),
+    art:pNum(document.getElementById('rArt').value),
+    obj:pNum(document.getElementById('rObj').value),
+    am:pNum(document.getElementById('rAm').value),
+    liBon:pNum(document.getElementById('rLi').value)
   };
   d.missions.push(m);
-  ["mlith","rM","rC","rD","rXP","rArt","rObj","rAM","rLi"].forEach(id=>{
-    let el=document.getElementById(id);el.value="0";if(el.parentElement.classList.contains("rb"))glow(el);
-  });
-  save();renderMissions();
+  save();
+  ['mLiCost','rMet','rCri','rDeu','rXp','rArt','rObj','rAm','rLi'].forEach(id=>document.getElementById(id).value='0');
+  document.querySelectorAll('.bub').forEach(b=>b.classList.remove('has-val'));
+  renderMissions();renderAll();
 }
 function delMission(i){
-  let dt=document.getElementById("bdate").value||todayStr();
-  getDay(dt).missions.splice(i,1);
-  save();renderMissions();
+  curD().missions.splice(i,1);
+  save();renderMissions();renderAll();
 }
 function clearDay(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  DB.days[dt]={missions:[],ships:SHIPS.map(()=>[0,0]),scans:0,scancost:0};
+  if(!confirm('Effacer toutes les missions, essais et vaisseaux de cette journée ?'))return;
+  const k=document.getElementById('curDate').value;
+  db.days[k]={missions:[],ships:{},scans:{cnt:0,unit:0}};
   save();loadDay();
 }
 function renderMissions(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  let list=getDay(dt).missions;
-  document.getElementById("mTitle").textContent="📋 Missions du jour ("+list.length+")";
-  let h="";
-  list.forEach((m,i)=>{
-    let g=[];
-    if(m.M)g.push(f(m.M)+" M");if(m.C)g.push(f(m.C)+" C");if(m.D)g.push(f(m.D)+" D");
-    if(m.XP)g.push(f(m.XP)+" XP");if(m.Art)g.push(f(m.Art)+" Art");if(m.Obj)g.push(f(m.Obj)+" Obj");
-    if(m.AM)g.push(f(m.AM)+" AM");if(m.LiB)g.push("+"+f(m.LiB)+" Li");
-    h+=`<div class="mitem"><div><strong>#${i+1} ${m.type} (${m.mode})</strong><br><span style="color:var(--cy)">${g.join(" | ")||"Aucun gain"}</span> • <span style="color:var(--gd)">-${f(m.li)} Li</span></div><button class="btn-rd" onclick="delMission(${i})">✕</button></div>`;
+  const d=curD();
+  document.getElementById('mListTitle').textContent=`📋 Missions du jour (${d.missions.length})`;
+  const el=document.getElementById('mList');
+  if(!d.missions.length){el.innerHTML='<p style="font-size:.8rem;color:var(--mut)">Aucune mission enregistrée pour cette date.</p>';return;}
+  el.innerHTML=d.missions.map((m,i)=>{
+    let parts=[];
+    if(m.met)parts.push('+'+fShort(m.met)+' M');
+    if(m.cri)parts.push('+'+fShort(m.cri)+' C');
+    if(m.deu)parts.push('+'+fShort(m.deu)+' D');
+    if(m.xp)parts.push('+'+fInt(m.xp)+' XP');
+    if(m.art)parts.push('+'+fInt(m.art)+' Art');
+    if(m.obj)parts.push('+'+fInt(m.obj)+' Obj');
+    if(m.am)parts.push('+'+fInt(m.am)+' AM');
+    if(m.liBon)parts.push('+'+fShort(m.liBon)+' Li');
+    return `<div class="m-item"><div><div class="m-info"><strong>${i+1}. ${m.type} (${m.mode})</strong> — <span style="color:var(--cy)">${parts.join(' | ')||'0'}</span></div><div class="m-sub">Coût Lithium : ${fInt(m.liCost)} Li</div></div><button class="btn btn-sm btn-rd" onclick="delMission(${i})">✕</button></div>`;
+  }).join('');
+}
+function buildShips(){
+  const d=curD();
+  const tb=document.getElementById('shipBody');
+  let tot=0;
+  tb.innerHTML=SHIPS.map(s=>{
+    const v=d.ships[s.id]||{g:0,p:0};
+    const net=(v.g-v.p)*msuShip(s);
+    tot+=net;
+    return `<tr><td><strong>${s.n}</strong></td><td class="num"><input style="width:72px;text-align:right;padding:5px" value="${fInt(v.g)}" onfocus="zClr(this)" oninput="setShip('${s.id}','g',this)"></td><td class="num"><input style="width:72px;text-align:right;padding:5px" value="${fInt(v.p)}" onfocus="zClr(this)" oninput="setShip('${s.id}','p',this)"></td><td class="num ${net>=0?'pos':'neg'}" id="sv_${s.id}">${net>=0?'+':''}${fShort(net)}</td></tr>`;
+  }).join('');
+  const b=document.getElementById('flotteTotBadge');
+  b.textContent=(tot>=0?'+':'')+fInt(tot)+' MSU';
+  b.className=tot>=0?'pos':'neg';
+}
+function setShip(id,k,el){
+  fmtIn(el);
+  const d=curD();
+  if(!d.ships[id])d.ships[id]={g:0,p:0};
+  d.ships[id][k]=pNum(el.value);
+  save();
+  const s=SHIPS.find(x=>x.id===id);
+  const net=(d.ships[id].g-d.ships[id].p)*msuShip(s);
+  const c=document.getElementById('sv_'+id);
+  c.textContent=(net>=0?'+':'')+fShort(net);
+  c.className='num '+(net>=0?'pos':'neg');
+  let tot=0;
+  SHIPS.forEach(x=>{const v=d.ships[x.id]||{g:0,p:0};tot+=(v.g-v.p)*msuShip(x);});
+  const b=document.getElementById('flotteTotBadge');
+  b.textContent=(tot>=0?'+':'')+fInt(tot)+' MSU';
+  b.className=tot>=0?'pos':'neg';
+  renderAll();
+}
+function statsForDay(dk){
+  const d=db.days[dk]||{missions:[],ships:{},scans:{cnt:0,unit:0}};
+  let res={cnt:d.missions.length,met:0,cri:0,deu:0,xp:0,art:0,obj:0,am:0,liSpent:0,liBon:0,scanLi:0,shipMsu:0,ships:{}};
+  d.missions.forEach(m=>{
+    res.met+=m.met||0;res.cri+=m.cri||0;res.deu+=m.deu||0;
+    res.xp+=m.xp||0;res.art+=m.art||0;res.obj+=m.obj||0;res.am+=m.am||0;
+    res.liSpent+=m.liCost||0;res.liBon+=m.liBon||0;
   });
-  document.getElementById("mList").innerHTML=h||'<p style="color:var(--mut);font-size:.8rem">Aucune mission enregistrée pour cette date.</p>';
-}
-function shipMsu(idx,g,p){
-  let s=SHIPS[idx],u=s[1]+s[2]*1.5+s[3]*3;
-  return Math.round((g-p)*u);
-}
-function renderShips(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  let d=getDay(dt),h="",tot=0;
-  SHIPS.forEach((s,i)=>{
-    let g=d.ships[i][0]||0,p=d.ships[i][1]||0,v=shipMsu(i,g,p);tot+=v;
-    h+=`<tr><td>${s[0]}</td><td><input class="ship-in" value="${g}" onfocus="zclr(this)" oninput="setShip(${i},0,this)"></td><td><input class="ship-in" value="${p}" onfocus="zclr(this)" oninput="setShip(${i},1,this)"></td><td class="${v>0?'pos':(v<0?'neg':'')}">${fs(v)}</td></tr>`;
+  const sc=d.scans||{cnt:0,unit:0};
+  res.scanLi=(sc.cnt||0)*(sc.unit||0);
+  res.liSpent+=res.scanLi;
+  SHIPS.forEach(s=>{
+    const v=(d.ships&&d.ships[s.id])||{g:0,p:0};
+    const net=(v.g||0)-(v.p||0);
+    res.ships[s.id]=net;
+    res.shipMsu+=net*msuShip(s);
   });
-  document.getElementById("shipBody").innerHTML=h;
-  document.getElementById("shipTot").textContent="Total Flotte Nette : "+f(tot)+" MSU";
-}
-function setShip(i,col,el){
-  let dt=document.getElementById("bdate").value||todayStr();
-  let val=parseInt(el.value.replace(/[^0-9]/g,""),10)||0;
-  el.value=val;
-  getDay(dt).ships[i][col]=val;
-  save();renderShips();
-}
-function calcDayStats(d){
-  let M=0,C=0,D=0,XP=0,Art=0,Obj=0,AM=0,LiB=0,LiSpent=(d.scans||0)*(d.scancost||0),flMsu=0;
-  d.missions.forEach(m=>{M+=m.M;C+=m.C;D+=m.D;XP+=m.XP;Art+=m.Art;Obj+=m.Obj;AM+=m.AM;LiB+=m.LiB;LiSpent+=m.li;});
-  d.ships.forEach((sp,i)=>{flMsu+=shipMsu(i,sp[0]||0,sp[1]||0);});
-  let gainMsu=Math.round(M+C*1.5+D*3);
-  let liNet=LiSpent-LiB;
-  let costMsu=liNet>0?liToMsu(liNet):0;
-  let netMsu=gainMsu+flMsu-costMsu;
-  return {M,C,D,XP,Art,Obj,AM,LiB,LiSpent,liNet,gainMsu,flMsu,costMsu,netMsu,count:d.missions.length};
+  res.gainMsu=res.met + res.cri*1.5 + res.deu*3;
+  res.liNet=res.liBon - res.liSpent;
+  res.liCostMsu=Math.round(Math.max(0,-res.liNet)*liUnitMsu());
+  res.netMsu=Math.round(res.gainMsu + res.shipMsu - res.liCostMsu);
+  return res;
 }
 function drawBilan(){
-  let dt=document.getElementById("bdate").value||todayStr();
-  let d=getDay(dt),st=calcDayStats(d);
-  let cv=document.getElementById("bCanvas"),ctx=cv.getContext("2d");
-  let rows=d.missions.length+(d.scans>0?1:0)+(st.flMsu!==0?1:0);
-  cv.height=Math.max(660,360+rows*34);
-  ctx.fillStyle="#090e1a";ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.strokeStyle="#00e5ff";ctx.lineWidth=4;ctx.strokeRect(12,12,cv.width-24,cv.height-24);
+  const dk=document.getElementById('curDate').value||new Date().toISOString().slice(0,10);
+  const d=curD(),st=statsForDay(dk),c=db.cfg||{};
+  const cv=document.getElementById('bilanCv');
+  const rows=d.missions.length+(st.scanLi>0?1:0)+(st.shipMsu!==0?1:0);
+  cv.height=Math.max(540, 355 + rows*30);
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#070c18';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='#00e5ff';ctx.lineWidth=3;ctx.strokeRect(10,10,cv.width-20,cv.height-20);
+  ctx.fillStyle='#00e5ff';ctx.font='bold 24px system-ui';ctx.textAlign='center';
+  ctx.fillText(`🚀 BILAN ANOMALIES ORION — ${dk.split('-').reverse().join('/')} 🚀`,450,48);
+  ctx.fillStyle='#fbbf24';ctx.font='bold 14px system-ui';
+  ctx.fillText(`OGAME • UNIVERS ${(c.pUni||'FALCON').toUpperCase()} • ${(c.pName||'LEVOLDEMORT').toUpperCase()} • [BFTP]`,450,72);
+  ctx.fillStyle='#94a3b8';ctx.font='12px system-ui';
+  ctx.fillText(`Classe: ${c.pClass||'Explorateur'} | Booster Res: ${c.bRes||'+40 %'} | Booster Vais: ${c.bShip||'+40 %'} | Lithium x2: ${c.chkLi2!==false?'OUI':'NON'}`,450,92);
 
-  ctx.fillStyle="#00e5ff";ctx.font="bold 28px sans-serif";ctx.textAlign="center";
-  ctx.fillText("🚀 BILAN ANOMALIES ORION — "+dt+" 🚀",cv.width/2,58);
-  ctx.fillStyle="#f59e0b";ctx.font="bold 17px sans-serif";
-  ctx.fillText("OGAME • UNIVERS "+(DB.cfg.uni||"Falcon").toUpperCase()+" • "+(DB.cfg.pseudo||"Levoldemort")+" • [BFTP]",cv.width/2,88);
-  ctx.fillStyle="#94a3b8";ctx.font="14px sans-serif";
-  ctx.fillText("Boosters : Ressources "+(DB.cfg.bres||"Aucun")+" | Vaisseaux "+(DB.cfg.bshp||"Aucun")+(DB.cfg.chkOrdi?" | Ordi Anomalies":""),cv.width/2,114);
-
-  let y=145;
-  ctx.fillStyle="#11192c";ctx.fillRect(30,y,840,36);
-  ctx.fillStyle="#00e5ff";ctx.font="bold 15px sans-serif";ctx.textAlign="left";
-  ctx.fillText("MISSION",45,y+23);ctx.fillText("GAIN",260,y+23);ctx.textAlign="right";ctx.fillText("LITHIUM",850,y+23);
-  y+=42;
-  ctx.font="14px sans-serif";
+  let y=124;
+  ctx.fillStyle='#111b30';ctx.fillRect(26,y-20,848,28);
+  ctx.fillStyle='#00e5ff';ctx.font='bold 13px system-ui';ctx.textAlign='left';
+  ctx.fillText('MISSION',38,y);ctx.fillText('GAIN',255,y);ctx.textAlign='right';ctx.fillText('LITHIUM',860,y);
+  y+=28;
   d.missions.forEach((m,i)=>{
-    ctx.fillStyle=i%2?"#0d1526":"#101a30";ctx.fillRect(30,y-18,840,28);
-    ctx.fillStyle="#e2e8f0";ctx.textAlign="left";
-    ctx.fillText((i+1)+". "+m.type+" ("+m.mode+")",45,y);
+    ctx.fillStyle=i%2?'#0c1426':'#09101f';ctx.fillRect(26,y-19,848,26);
+    ctx.fillStyle='#e2e8f0';ctx.font='bold 13px system-ui';ctx.textAlign='left';
+    ctx.fillText(`${i+1}. ${m.type} (${m.mode})`,38,y);
     let g=[];
-    if(m.M)g.push("+"+f(m.M)+" M");if(m.C)g.push("+"+f(m.C)+" C");if(m.D)g.push("+"+f(m.D)+" D");
-    if(m.XP)g.push("+"+f(m.XP)+" XP");if(m.Art)g.push("+"+f(m.Art)+" Art");if(m.Obj)g.push("+"+f(m.Obj)+" Obj");
-    if(m.AM)g.push("+"+f(m.AM)+" AM");if(m.LiB)g.push("+"+f(m.LiB)+" Li");
-    ctx.fillStyle="#38bdf8";ctx.fillText(g.join(" | ")||"-",260,y);
-    ctx.fillStyle="#f59e0b";ctx.textAlign="right";ctx.fillText(m.li?"-"+f(m.li)+" Li":"0 Li",850,y);
-    y+=30;
+    if(m.met)g.push('+'+fInt(m.met)+' M');
+    if(m.cri)g.push('+'+fInt(m.cri)+' C');
+    if(m.deu)g.push('+'+fInt(m.deu)+' D');
+    if(m.xp)g.push('+'+fInt(m.xp)+' XP');
+    if(m.art)g.push('+'+fInt(m.art)+' Art');
+    if(m.obj)g.push('+'+fInt(m.obj)+' Obj');
+    if(m.am)g.push('+'+fInt(m.am)+' AM');
+    if(m.liBon)g.push('+'+fInt(m.liBon)+' Li');
+    ctx.fillStyle='#38bdf8';ctx.font='12px system-ui';
+    ctx.fillText(g.join(' | ')||'0',255,y,475);
+    ctx.fillStyle='#fca5a5';ctx.textAlign='right';
+    ctx.fillText(m.liCost?'-'+fInt(m.liCost)+' Li':'0 Li',860,y);
+    y+=28;
   });
-  if(d.scans>0){
-    ctx.fillStyle="#162038";ctx.fillRect(30,y-18,840,28);
-    ctx.fillStyle="#cbd5e1";ctx.textAlign="left";ctx.fillText("🔍 Essais recherche ("+d.scans+" scans)",45,y);
-    ctx.fillStyle="#94a3b8";ctx.fillText("Recherches d'anomalies",260,y);
-    ctx.fillStyle="#ef4444";ctx.textAlign="right";ctx.fillText("-"+f(d.scans*d.scancost)+" Li",850,y);
-    y+=30;
+  if(st.scanLi>0){
+    ctx.fillStyle='#1a1625';ctx.fillRect(26,y-19,848,26);
+    ctx.fillStyle='#fbbf24';ctx.font='bold 13px system-ui';ctx.textAlign='left';
+    ctx.fillText(`🔍 Essais de recherche (${d.scans.cnt} scans)`,38,y);
+    ctx.fillStyle='#cbd5e1';ctx.fillText(`Coût MSU : -${fShort(Math.round(st.scanLi*liUnitMsu()))}`,255,y);
+    ctx.fillStyle='#fca5a5';ctx.textAlign='right';ctx.fillText(`-${fInt(st.scanLi)} Li`,860,y);
+    y+=28;
   }
-  if(st.flMsu!==0){
-    ctx.fillStyle="#162038";ctx.fillRect(30,y-18,840,28);
-    ctx.fillStyle="#cbd5e1";ctx.textAlign="left";ctx.fillText("🚀 Flotte récupérée / perdue",45,y);
-    ctx.fillStyle=st.flMsu>0?"#10b981":"#ef4444";ctx.fillText(fs(st.flMsu)+" MSU",260,y);
-    ctx.textAlign="right";ctx.fillText("-",850,y);
-    y+=30;
+  if(st.shipMsu!==0){
+    ctx.fillStyle='#0f2229';ctx.fillRect(26,y-19,848,26);
+    ctx.fillStyle='#34d399';ctx.font='bold 13px system-ui';ctx.textAlign='left';
+    ctx.fillText('🚀 Flotte Récupérée / Perdue',38,y);
+    let sp=[];SHIPS.forEach(s=>{const n=st.ships[s.id];if(n)sp.push(`${n>0?'+':''}${n} ${s.s}`);});
+    ctx.fillText(sp.join(', '),255,y,475);
+    ctx.textAlign='right';ctx.fillText(`${st.shipMsu>=0?'+':''}${fShort(st.shipMsu)} MSU`,860,y);
+    y+=28;
   }
 
-  y+=14;
-  let bh=cv.height-y-30;
-  ctx.fillStyle="#11192c";ctx.fillRect(30,y,840,bh);
-  ctx.strokeStyle="#f59e0b";ctx.lineWidth=2;ctx.strokeRect(30,y,840,bh);
+  y+=12;
+  const bh=cv.height-y-22;
+  ctx.fillStyle='#11192c';ctx.fillRect(26,y,848,bh);
+  ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.strokeRect(26,y,848,bh);
 
-  let pm=num(DB.cfg.mm)||1,pc=num(DB.cfg.mc)||1,pd=num(DB.cfg.md)||1;
-  let pctM=(st.M/pm*100).toFixed(2).replace(".",",");
-  let pctC=(st.C/pc*100).toFixed(2).replace(".",",");
-  let pctD=(st.D/pd*100).toFixed(2).replace(".",",");
+  const pM=pNum(c.mMet||'2,42G')||1,pC=pNum(c.mCri||'436M')||1,pD=pNum(c.mDeu||'1G')||1;
+  const pctM=(st.met/pM*100).toFixed(2).replace('.',',');
+  const pctC=(st.cri/pC*100).toFixed(2).replace('.',',');
+  const pctD=(st.deu/pD*100).toFixed(2).replace('.',',');
 
-  ctx.textAlign="left";ctx.font="bold 16px sans-serif";
-  let ly=y+32;
-  ctx.fillStyle="#cbd5e1";ctx.fillText("⚙ Total Métal : +"+f(st.M)+"  (+"+pctM+" % prod/jour)",50,ly);ly+=28;
-  ctx.fillStyle="#38bdf8";ctx.fillText("💎 Total Cristal : +"+f(st.C)+"  (+"+pctC+" % prod/jour)",50,ly);ly+=28;
-  ctx.fillStyle="#10b981";ctx.fillText("🧪 Total Deutérium : +"+f(st.D)+"  (+"+pctD+" % prod/jour)",50,ly);ly+=28;
-  ctx.fillStyle="#f59e0b";ctx.fillText("⚡ Lithium Net : "+f(st.liNet)+" Li (Coût : "+fs(st.costMsu)+" MSU) | Bonus : 🏺"+f(st.Art)+" Art • 🧬"+f(st.XP)+" XP • 📦"+f(st.Obj)+" Obj • ⚛"+f(st.AM)+" AM",50,ly);ly+=34;
-  ctx.fillStyle=st.netMsu>=0?"#10b981":"#ef4444";ctx.font="bold 22px sans-serif";
-  ctx.fillText("🏆 BÉNÉFICE NET RÉEL : "+fs(st.netMsu)+" MSU (3:2:1)",50,ly);
+  let ly=y+28;
+  ctx.textAlign='left';ctx.font='bold 14px system-ui';
+  ctx.fillStyle='#e2e8f0';ctx.fillText(`⚙ Total Métal : +${fInt(st.met)} (+${pctM} % prod/jour)`,44,ly);ly+=25;
+  ctx.fillStyle='#38bdf8';ctx.fillText(`💎 Total Cristal : +${fInt(st.cri)} (+${pctC} % prod/jour)`,44,ly);ly+=25;
+  ctx.fillStyle='#34d399';ctx.fillText(`🧪 Total Deutérium : +${fInt(st.deu)} (+${pctD} % prod/jour)`,44,ly);ly+=25;
+  ctx.fillStyle='#fbbf24';ctx.fillText(`🏺 Artefacts : +${fInt(st.art)}  |  🧬 XP FdV : +${fInt(st.xp)}  |  📦 Objets : +${fInt(st.obj)}  |  ⚛ AM : +${fInt(st.am)}`,44,ly);ly+=25;
+  ctx.fillStyle='#fca5a5';ctx.fillText(`⚡ Lithium Net : ${st.liNet>=0?'+':''}${fInt(st.liNet)} Li (Coût conversion : ${fShort(st.liCostMsu)} MSU)`,44,ly);ly+=32;
+  ctx.fillStyle=st.netMsu>=0?'#10b981':'#ef4444';ctx.font='bold 19px system-ui';
+  ctx.fillText(`💰 BÉNÉFICE NET RÉEL : ${st.netMsu>=0?'+':''}${fInt(st.netMsu)} MSU (${st.netMsu>=0?'+':''}${fShort(st.netMsu)})`,44,ly);
 }
 function dlJpg(){
   drawBilan();
-  let a=document.createElement("a");
-  a.download="Bilan_Orion_BFTP_"+(document.getElementById("bdate").value||todayStr())+".jpg";
-  a.href=document.getElementById("bCanvas").toDataURL("image/jpeg",0.92);
+  const a=document.createElement('a');
+  a.download=`Bilan_Orion_BFTP_${document.getElementById('curDate').value}.jpg`;
+  a.href=document.getElementById('bilanCv').toDataURL('image/jpeg',0.94);
   a.click();
 }
-function setRange(r,el){
-  tRange=r;
-  document.querySelectorAll("#tRange .pill").forEach(p=>p.classList.remove("on"));
-  el.classList.add("on");drawTracker();
-}
-function shiftMonth(delta){tMonth.setMonth(tMonth.getMonth()+delta);drawTracker();}
-function drawTracker(){
-  let y=tMonth.getFullYear(),m=tMonth.getMonth();
-  let mois=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-  document.getElementById("tMonthLbl").textContent=mois[m]+" "+y;
-  let daysInM=new Date(y,m+1,0).getDate();
-  let vals=[],keys=[];
-  for(let day=1;day<=31;day++){
-    let k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
-    keys.push(k);
-    vals.push(day<=daysInM&&DB.days[k]?calcDayStats(DB.days[k]).netMsu:0);
+function setRange(r,el){trkMode=r;setPill('trkRange',el);renderTrk();}
+function shiftMonth(dir){trkMonth.setMonth(trkMonth.getMonth()+dir);renderTrk();}
+function renderTrk(){
+  const y=trkMonth.getFullYear(),m=trkMonth.getMonth();
+  const mNames=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  document.getElementById('trkMonthLbl').textContent=`${mNames[m]} ${y}`;
+  const selDk=document.getElementById('curDate').value;
+  const cal=document.getElementById('trkCal');
+  let maxV=1,dayVals=[];
+  for(let d=1;d<=31;d++){
+    const dk=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const st=statsForDay(dk);
+    dayVals.push({dk,st});
+    if(Math.abs(st.netMsu)>maxV)maxV=Math.abs(st.netMsu);
   }
-  let cv=document.getElementById("barCanvas"),ctx=cv.getContext("2d");
-  ctx.fillStyle="#080d18";ctx.fillRect(0,0,cv.width,cv.height);
-  let maxV=Math.max(1,...vals.map(v=>Math.abs(v)));
-  let midY=120,bw=22,gap=8;
-  ctx.strokeStyle="#1e293b";ctx.beginPath();ctx.moveTo(15,midY);ctx.lineTo(cv.width-15,midY);ctx.stroke();
-  vals.forEach((v,i)=>{
-    let x=20+i*(bw+gap),h=Math.round((Math.abs(v)/maxV)*85);
-    ctx.fillStyle=v>=0?"#10b981":"#ef4444";
-    if(v===0){ctx.fillStyle="#1e293b";h=4;}
-    ctx.fillRect(x,v>=0?midY-h:midY,bw,h);
-    ctx.fillStyle=keys[i]===selDay?"#00e5ff":"#94a3b8";
-    ctx.font="11px sans-serif";ctx.textAlign="center";
-    ctx.fillText(i+1,x+bw/2,218);
-  });
+  cal.innerHTML=dayVals.map(x=>{
+    const h=x.st.netMsu===0?6:Math.max(10,Math.round(Math.abs(x.st.netMsu)/maxV*68));
+    const cls=x.st.netMsu>0?'pos-b':(x.st.netMsu<0?'neg-b':'');
+    return `<div class="cbar ${cls} ${x.dk===selDk?'sel':''}" style="height:${h}px" title="${x.dk}: ${fShort(x.st.netMsu)} MSU" onclick="document.getElementById('curDate').value='${x.dk}';loadDay()"></div>`;
+  }).join('');
 
-  // Aggregate according to range
-  let activeKeys=Object.keys(DB.days).filter(k=>{
-    if(tRange==="J")return k===(selDay||todayStr());
-    if(tRange==="M")return k.startsWith(y+"-"+String(m+1).padStart(2,"0"));
-    if(tRange==="S"){
-      let ref=new Date(selDay||todayStr()),dk=new Date(k);
-      return Math.abs(ref-dk)<=7*864e5;
-    }
-    return true;
+  let keys=Object.keys(db.days);
+  if(trkMode==='J')keys=[selDk];
+  else if(trkMode==='S'){
+    const base=new Date(selDk);
+    keys=keys.filter(k=>Math.abs((new Date(k)-base)/864e5)<=6);
+  }else if(trkMode==='M'){
+    const pref=`${y}-${String(m+1).padStart(2,'0')}`;
+    keys=keys.filter(k=>k.startsWith(pref));
+  }
+  let agg={cnt:0,met:0,cri:0,deu:0,gainMsu:0,shipMsu:0,liSpent:0,liBon:0,liCostMsu:0,art:0,ships:{}};
+  SHIPS.forEach(s=>agg.ships[s.id]=0);
+  keys.forEach(k=>{
+    const s=statsForDay(k);
+    agg.cnt+=s.cnt;agg.met+=s.met;agg.cri+=s.cri;agg.deu+=s.deu;
+    agg.gainMsu+=s.gainMsu;agg.shipMsu+=s.shipMsu;agg.liSpent+=s.liSpent;
+    agg.liBon+=s.liBon;agg.liCostMsu+=s.liCostMsu;agg.art+=s.art;
+    SHIPS.forEach(sh=>agg.ships[sh.id]+=(s.ships[sh.id]||0));
   });
-  let tot={M:0,C:0,D:0,Art:0,count:0,liSpent:0,liB:0,flMsu:0,costMsu:0,netMsu:0,ships:SHIPS.map(()=>0)};
-  activeKeys.forEach(k=>{
-    let d=getDay(k),s=calcDayStats(d);
-    tot.M+=s.M;tot.C+=s.C;tot.D+=s.D;tot.Art+=s.Art;tot.count+=s.count;
-    tot.liSpent+=s.LiSpent;tot.liB+=s.LiB;tot.flMsu+=s.flMsu;tot.costMsu+=s.costMsu;tot.netMsu+=s.netMsu;
-    d.ships.forEach((sp,idx)=>{tot.ships[idx]+=(sp[0]||0)-(sp[1]||0);});
-  });
-
-  // Pie
-  let pcv=document.getElementById("pieCanvas"),pctx=pcv.getContext("2d");
-  pctx.fillStyle="#080d18";pctx.fillRect(0,0,pcv.width,pcv.height);
-  let parts=[tot.M,tot.C*1.5,tot.D*3],cols=["#94a3b8","#00e5ff","#10b981"],lbls=["Métal","Cristal","Deut"];
-  let sumP=parts[0]+parts[1]+parts[2]||1,ang=-Math.PI/2;
-  parts.forEach((val,i)=>{
-    let sl=(val/sumP)*Math.PI*2;
-    pctx.beginPath();pctx.moveTo(110,110);pctx.arc(110,110,80,ang,ang+sl);pctx.closePath();
-    pctx.fillStyle=cols[i];pctx.fill();ang+=sl;
-    pctx.fillRect(215,55+i*38,14,14);
-    pctx.fillStyle="#e2e8f0";pctx.font="bold 13px sans-serif";pctx.textAlign="left";
-    pctx.fillText(lbls[i]+" : "+Math.round(val/sumP*100)+"%",238,67+i*38);
-  });
-
-  // Ships grid
-  let sh="";
-  SHIPS.forEach((s,i)=>{
-    let v=tot.ships[i];
-    sh+=`<div class="scard"><span>${s[0]}</span><strong class="${v>0?'pos':(v<0?'neg':'')}">${v>0?'+'+v:v}</strong></div>`;
-  });
-  document.getElementById("tShips").innerHTML=sh;
-
-  let gMsu=Math.round(tot.M+tot.C*1.5+tot.D*3);
-  document.getElementById("tTable").innerHTML=`
-    <tr><td>Missions & Essais</td><td>${tot.count}</td><td>${f(tot.M)}</td><td>${f(tot.C)}</td><td>${f(tot.D)}</td><td class="pos">+${f(gMsu)}</td><td class="pos">+${f(tot.liB)}</td><td>${f(tot.Art)}</td></tr>
-    <tr><td>Flotte Récup./Perdue</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="${tot.flMsu>=0?'pos':'neg'}">${fs(tot.flMsu)}</td><td>-</td><td>-</td></tr>
-    <tr><td>Consommation Lithium</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="neg">-${f(tot.costMsu)}</td><td class="neg">-${f(tot.liSpent)}</td><td>-</td></tr>
-    <tr style="background:#162038;font-weight:800"><td>TOTAL NET</td><td>${tot.count}</td><td>${f(tot.M)}</td><td>${f(tot.C)}</td><td>${f(tot.D)}</td><td class="${tot.netMsu>=0?'pos':'neg'}">${fs(tot.netMsu)}</td><td>${f(tot.liB-tot.liSpent)}</td><td>${f(tot.Art)}</td></tr>
+  const totNet=Math.round(agg.gainMsu+agg.shipMsu-agg.liCostMsu);
+  document.getElementById('trkTbl').innerHTML=`
+    <tr><td>Missions & Essais</td><td class="num">${agg.cnt}</td><td class="num">${fInt(agg.met)}</td><td class="num">${fInt(agg.cri)}</td><td class="num">${fInt(agg.deu)}</td><td class="num pos">+${fInt(agg.gainMsu)}</td><td class="num pos">+${fInt(agg.liBon)}</td><td class="num">${fInt(agg.art)}</td></tr>
+    <tr><td>Flotte Récupérée</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num ${agg.shipMsu>=0?'pos':'neg'}">${agg.shipMsu>=0?'+':''}${fInt(agg.shipMsu)}</td><td class="num">-</td><td class="num">-</td></tr>
+    <tr><td>Consommation Lithium</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num neg">-${fInt(agg.liCostMsu)}</td><td class="num neg">-${fInt(agg.liSpent)}</td><td class="num">-</td></tr>
+    <tr style="background:rgba(0,229,255,.1);font-weight:800"><td>TOTAL NET</td><td class="num">${agg.cnt}</td><td class="num">${fInt(agg.met)}</td><td class="num">${fInt(agg.cri)}</td><td class="num">${fInt(agg.deu)}</td><td class="num ${totNet>=0?'pos':'neg'}">${totNet>=0?'+':''}${fInt(totNet)}</td><td class="num">${fInt(agg.liBon-agg.liSpent)}</td><td class="num">${fInt(agg.art)}</td></tr>
   `;
-}
-function pickBar(e){
-  let rect=e.target.getBoundingClientRect();
-  let x=(e.clientX-rect.left)*(960/rect.width);
-  let idx=Math.floor((x-20)/30);
-  if(idx>=0&&idx<31){
-    let y=tMonth.getFullYear(),m=tMonth.getMonth();
-    selDay=y+"-"+String(m+1).padStart(2,"0")+"-"+String(idx+1).padStart(2,"0");
-    document.getElementById("bdate").value=selDay;
-    loadDay();drawTracker();
+  document.getElementById('trkShips').innerHTML=SHIPS.map(s=>`<div class="ship-cell"><span>${s.n}</span><strong class="${agg.ships[s.id]>0?'pos':(agg.ships[s.id]<0?'neg':'')}">${agg.ships[s.id]>0?'+':''}${agg.ships[s.id]}</strong></div>`).join('');
+
+  const pcv=document.getElementById('pieCv'),pctx=pcv.getContext('2d');
+  pctx.clearRect(0,0,260,190);
+  const vals=[agg.met,agg.cri*1.5,agg.deu*3];
+  const cols=['#94a3b8','#38bdf8','#10b981'];
+  const lbls=['Métal','Cristal','Deut'];
+  const sum=vals.reduce((a,b)=>a+b,0);
+  if(sum>0){
+    let ang=-Math.PI/2;
+    vals.forEach((v,i)=>{
+      const sl=v/sum*Math.PI*2;
+      pctx.beginPath();pctx.moveTo(85,95);pctx.arc(85,95,68,ang,ang+sl);pctx.closePath();
+      pctx.fillStyle=cols[i];pctx.fill();
+      ang+=sl;
+      pctx.fillStyle=cols[i];pctx.fillRect(170,48+i*32,12,12);
+      pctx.fillStyle='#e2e8f0';pctx.font='12px system-ui';
+      pctx.fillText(`${lbls[i]} ${Math.round(v/sum*100)}%`,188,59+i*32);
+    });
+  }else{
+    pctx.fillStyle='#64748b';pctx.font='12px system-ui';pctx.fillText('Aucune donnée sur la période',45,98);
   }
 }
 function expJson(){
-  let a=document.createElement("a");
-  a.download="Sauvegarde_Orion_BFTP_"+todayStr()+".json";
-  a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(DB));
+  const a=document.createElement('a');
+  a.download=`Sauvegarde_Orion_BFTP_${new Date().toISOString().slice(0,10)}.json`;
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db));
   a.click();
 }
 function impJson(e){
-  let file=e.target.files[0];if(!file)return;
-  let r=new FileReader();
-  r.onload=ev=>{DB=JSON.parse(ev.target.result);save();loadDay();drawTracker();alert("Sauvegarde [BFTP] restaurée !");};
-  r.readAsText(file);
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{const d=JSON.parse(ev.target.result);if(d.days){db=d;save();loadCfg();loadDay();alert('Sauvegarde restaurée avec succès !');}}
+    catch(err){alert('Fichier JSON invalide.');}
+  };
+  r.readAsText(f);
 }
 function copyCode(){
-  let net=0,art=0,pvp=0,cnt=0;
-  Object.values(DB.days).forEach(d=>{
-    let s=calcDayStats(d);net+=s.netMsu;art+=s.Art;cnt+=s.count;
-    d.missions.forEach(m=>{if(m.mode==="PvP")pvp++;});
+  let tot={n:document.getElementById('pName').value||'Membre',m:0,msu:0,art:0,pvp:0};
+  Object.keys(db.days).forEach(k=>{
+    const s=statsForDay(k);
+    tot.m+=s.cnt;tot.msu+=s.netMsu;tot.art+=s.art;
+    (db.days[k].missions||[]).forEach(x=>{if(x.mode==='PvP')tot.pvp++;});
   });
-  let payload=btoa(unescape(encodeURIComponent(JSON.stringify({p:DB.cfg.pseudo||"Anonyme",n:net,a:art,v:pvp,c:cnt}))));
-  let code="[ORION-BFTP:"+payload+"]";
-  navigator.clipboard.writeText(code).then(()=>alert("Code copié :
-"+code)).catch(()=>prompt("Copie ton code :",code));
+  const code='[ORION-BFTP:'+btoa(unescape(encodeURIComponent(JSON.stringify(tot))))+']';
+  navigator.clipboard.writeText(code);
+  document.getElementById('copyMsg').textContent='✅ Code copié ! Colle-le sur le Discord [BFTP].';
 }
-function calcAlly(){
-  let lines=document.getElementById("allyIn").value.split(/\r?\n/),arr=[];
+function calcAlliance(){
+  const lines=document.getElementById('allyIn').value.split(/\n+/);
+  let list=[];
   lines.forEach(l=>{
-    let m=l.match(/\[ORION-BFTP?:([A-Za-z0-9+/=]+)\]/);
-    if(m){try{arr.push(JSON.parse(decodeURIComponent(escape(atob(m[1])))));}catch(e){}}
+    const mt=l.match(/\[ORION-BFTP?:([^\]]+)\]/);
+    if(mt){try{list.push(JSON.parse(decodeURIComponent(escape(atob(mt[1])))));}catch(e){}}
   });
-  if(!arr.length){document.getElementById("allyOut").innerHTML='<p class="neg">Aucun code valide détecté.</p>';return;}
-  arr.sort((a,b)=>b.n-a.n);
-  let topArt=[...arr].sort((a,b)=>b.a-a.a)[0];
-  let topPvp=[...arr].sort((a,b)=>b.v-a.v)[0];
-  let topCnt=[...arr].sort((a,b)=>b.c-a.c)[0];
-  let p1=arr[0],p2=arr[1],p3=arr[2];
-  let h=`<div class="podium">
-    ${p2?`<div class="pod pod2">🥈<br><strong>${p2.p}</strong><br><span class="pos">${fs(p2.n)}</span></div>`:""}
-    ${p1?`<div class="pod pod1">🥇<br><strong style="color:var(--gd)">${p1.p}</strong><br><span class="pos">${fs(p1.n)}</span></div>`:""}
-    ${p3?`<div class="pod pod3">🥉<br><strong>${p3.p}</strong><br><span class="pos">${fs(p3.n)}</span></div>`:""}
-  </div>
-  <div class="box" style="background:#0b1222">
-    <p>🏺 <strong>Chasseur d'Artefacts [BFTP] :</strong> ${topArt.p} (${f(topArt.a)} Art)</p>
-    <p>🚀 <strong>Pilote PvP [BFTP] :</strong> ${topPvp.p} (${topPvp.v} missions PvP)</p>
-    <p>🔥 <strong>Explorateur Assidu [BFTP] :</strong> ${topCnt.p} (${topCnt.c} anomalies)</p>
-  </div>`;
-  document.getElementById("allyOut").innerHTML=h;
+  if(!list.length){document.getElementById('allyOut').innerHTML='<p style="color:var(--rd);font-size:.8rem;margin-top:8px">Aucun code valide détecté.</p>';return;}
+  list.sort((a,b)=>b.msu-a.msu);
+  const topArt=[...list].sort((a,b)=>b.art-a.art)[0];
+  const topPvp=[...list].sort((a,b)=>b.pvp-a.pvp)[0];
+  const topMis=[...list].sort((a,b)=>b.m-a.m)[0];
+  let h='<div class="pod">';
+  [1,0,2].forEach(idx=>{
+    if(!list[idx])return;
+    const med=idx===0?'🥇 1er':(idx===1?'🥈 2e':'🥉 3e');
+    h+=`<div class="pod-c pod-${idx+1}"><div style="font-weight:800;color:var(--gd)">${med}</div><div style="font-weight:800;margin:4px 0">${list[idx].n}</div><div class="pos">${fShort(list[idx].msu)} MSU</div></div>`;
+  });
+  h+='</div><div class="badges">';
+  h+=`<div class="badge">🏺 <strong>Chasseur d'Artefacts :</strong> ${topArt.n} (${fInt(topArt.art)})</div>`;
+  h+=`<div class="badge">🚀 <strong>Pilote PvP :</strong> ${topPvp.n} (${topPvp.pvp} combats)</div>`;
+  h+=`<div class="badge">🔥 <strong>Explorateur Assidu :</strong> ${topMis.n} (${topMis.m} missions)</div>`;
+  h+='</div>';
+  document.getElementById('allyOut').innerHTML=h;
 }
-
-// Init
-(function(){
-  if(DB.cfg.pseudo)document.getElementById("pseudo").value=DB.cfg.pseudo;
-  if(DB.cfg.uni)document.getElementById("uni").value=DB.cfg.uni;
-  if(DB.cfg.mm)document.getElementById("mm").value=DB.cfg.mm;
-  if(DB.cfg.mc)document.getElementById("mc").value=DB.cfg.mc;
-  if(DB.cfg.md)document.getElementById("md").value=DB.cfg.md;
-  if(DB.cfg.fuel)document.getElementById("fuel").value=DB.cfg.fuel;
-  if(DB.cfg.fcost)document.getElementById("fcost").value=DB.cfg.fcost;
-  if(DB.cfg.lprod)document.getElementById("lprod").value=DB.cfg.lprod;
-  if(DB.cfg.bres)document.getElementById("bres").value=DB.cfg.bres;
-  if(DB.cfg.bshp)document.getElementById("bshp").value=DB.cfg.bshp;
-  document.getElementById("bdate").value=todayStr();
-  saveCfg();loadDay();
-})();
+function goTab(idx){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.sec').forEach((s,i)=>s.classList.toggle('active',i===idx));
+  renderAll();
+}
+function renderAll(){drawBilan();renderTrk();}
+loadCfg();loadDay();
 </script>
 </body>
 </html>

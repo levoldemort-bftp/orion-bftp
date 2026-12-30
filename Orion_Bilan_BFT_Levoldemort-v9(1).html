@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORION BILAN PRO [BFT] - Levoldemort</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f59e0b' stroke-width='2' stroke-dasharray='6 4'/%3E%3Ctext x='32' y='37' font-family='Arial,sans-serif' font-weight='bold' font-size='14' fill='%23ffffff' text-anchor='middle'%3E%5BBFT%5D%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f59e0b' stroke-width='2' stroke-dasharray='6 4'/%3E%3Ctext x='32' y='37' font-family='Arial,sans-serif' font-weight='bold' font-size='14' fill='%23ffffff' text-anchor='middle'%3E%5BBFT%5D%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#090e1a;--card:#11192c;--card2:#17223b;--bdr:#263656;--cy:#00e5ff;--gd:#f59e0b;--gr:#10b981;--rd:#ef4444;--txt:#e2e8f0;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+body{background:var(--bg);color:var(--txt);width:100%;min-height:100vh;padding:10px}
+.wrap{width:100%;max-width:100%;margin:0 auto}
+header{background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid var(--cy);border-radius:10px;padding:12px;text-align:center;margin-bottom:10px;box-shadow:0 0 15px rgba(0,229,255,.15)}
+header h1{color:var(--cy);font-size:1.3rem;letter-spacing:1px}
+header p{color:var(--mut);font-size:.8rem;margin-top:3px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.tab{background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:10px 4px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.82rem;text-align:center;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:var(--cy);color:#fff}
+.sec{display:none}.sec.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.grid2{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:12px;margin-bottom:12px}
+.box h2{color:var(--cy);font-size:1rem;margin-bottom:10px;border-bottom:1px solid var(--bdr);padding-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+label{display:block;font-size:.75rem;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;background:#0b1120;border:1px solid var(--bdr);color:#fff;padding:8px;border-radius:6px;font-size:.88rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy)}
+.chk-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.chk{display:flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer}
+.chk input{width:auto}
+.bulles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+@media(min-width:600px){.bulles{grid-template-columns:repeat(4,1fr)}}
+.bulle{background:#0b1120;border:1px solid var(--bdr);border-radius:8px;padding:7px;transition:.2s}
+.bulle.has-val{border-color:var(--cy);box-shadow:0 0 8px rgba(0,229,255,.25)}
+.bulle label{font-weight:700;font-size:.75rem;margin-bottom:4px}
+.bulle input{border:none;background:transparent;padding:2px 0;font-size:.95rem;font-weight:700;text-align:right}
+.btn{width:100%;padding:10px;border:none;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:6px;transition:.2s}
+.btn-cy{background:linear-gradient(135deg,#0284c7,#00b4d8);color:#fff}
+.btn-gr{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+.btn-gd{background:linear-gradient(135deg,#d97706,#f59e0b);color:#000}
+.btn-rd{background:#991b1b;color:#fff;padding:4px 8px;width:auto;font-size:.75rem;margin:0}
+.m-item{background:#0b1120;border:1px solid var(--bdr);border-radius:6px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem}
+.badge{padding:2px 6px;border-radius:4px;font-weight:700;font-size:.72rem;margin-right:4px}
+.b-pve{background:#065f46;color:#34d399}.b-pvp{background:#7f1d1d;color:#fca5a5}.b-typ{background:#1e3a8a;color:#93c5fd}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{padding:7px 5px;border-bottom:1px solid var(--bdr);text-align:left}
+th{color:var(--cy);background:#0b1120}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--gr);font-weight:700}.neg{color:var(--rd);font-weight:700}
+.trk-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.p-btns{display:flex;gap:4px}
+.p-btn{background:#0b1120;border:1px solid var(--bdr);color:var(--txt);padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:700;font-size:.8rem}
+.p-btn.active{background:var(--cy);color:#000;border-color:var(--cy)}
+.cal-bars{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;height:110px;align-items:end;background:#0b1120;padding:8px 4px 2px;border-radius:8px;border:1px solid var(--bdr);margin-bottom:4px}
+.cbar-wrap{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;cursor:pointer}
+.cbar{width:100%;min-height:3px;border-radius:2px 2px 0 0;transition:.2s}
+.cbar.sel{outline:2px solid #fff}
+.cal-nums{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;font-size:.62rem;color:var(--mut);text-align:center;margin-bottom:10px}
+.shp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;font-size:.78rem}
+@media(min-width:600px){.shp-grid{grid-template-columns:repeat(3,1fr)}}
+.shp-cell{display:flex;justify-content:space-between;padding:3px 6px;background:#0b1120;border-radius:4px}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;text-align:center}
+.pod-card{background:#0b1120;border:1px solid var(--gd);border-radius:8px;padding:10px}
+.trophies{display:grid;grid-template-columns:repeat(1,1fr);gap:8px;margin-top:10px}
+@media(min-width:600px){.trophies{grid-template-columns:repeat(3,1fr)}}
+.trp-card{background:linear-gradient(135deg,#17223b,#0b1120);border:1px solid var(--cy);border-radius:8px;padding:10px;text-align:center}
+canvas{max-width:100%;height:auto;display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🚀 ORION BILAN PRO [BFT]</h1>
+<p>Brothers From The Past • Créé par Levoldemort • OGame Falcon</p>
+</header>
+<div class="tabs">
+<div class="tab active" onclick="sw(0)">1. Missions</div>
+<div class="tab" onclick="sw(1)">2. Flotte</div>
+<div class="tab" onclick="sw(2)">3. Bilan JPG</div>
+<div class="tab" onclick="sw(3)">4. Tracker</div>
+<div class="tab" onclick="sw(4)">5. Alliance</div>
+</div>
+
+<div id="s0" class="sec active">
+<div class="grid2">
+<div>
+<div class="box">
+<h2>⚙️ Profil & Production Mines / Jour</h2>
+<div class="row3">
+<div><label>Pseudo</label><input id="pseudo" value="Levoldemort" onchange="saveCfg()"></div>
+<div><label>Univers</label><input id="uni" value="Falcon" onchange="saveCfg()"></div>
+<div><label>Classe</label><select id="cls" onchange="saveCfg()"><option>Collecteur</option><option>Explorateur</option><option>Général</option></select></div>
+</div>
+<div class="row3">
+<div><label>Mines Métal / jour (k/M/G)</label><input id="mm" value="2,42G" onchange="saveCfg()"></div>
+<div><label>Mines Cristal / jour (k/M/G)</label><input id="mc" value="436M" onchange="saveCfg()"></div>
+<div><label>Mines Deut / jour (k/M/G)</label><input id="md" value="1G" onchange="saveCfg()"></div>
+</div>
+<div class="row3">
+<div><label>Carburant Scanner</label><select id="fuel" onchange="saveCfg()"><option value="3">Deutérium (×3 MSU)</option><option value="1.5">Cristal (×1,5 MSU)</option><option value="1">Métal (×1 MSU)</option><option value="0">Nourriture FdV (0 coût)</option></select></div>
+<div><label>Coût horaire ressource</label><input id="fcost" class="fmt" value="66.067" onchange="saveCfg()"></div>
+<div><label>Prod. Lithium / heure</label><input id="lprod" class="fmt" value="141.320" onchange="saveCfg()"></div>
+</div>
+<div class="row3">
+<div><label>Booster Ressources</label><select id="bres" onchange="saveCfg()"><option>Aucun</option><option>+10 %</option><option>+20 %</option><option>+30 %</option><option selected>+40 %</option></select></div>
+<div><label>Booster Vaisseaux</label><select id="bshp" onchange="saveCfg()"><option>Aucun</option><option>+10 %</option><option>+20 %</option><option>+30 %</option><option selected>+40 %</option></select></div>
+<div><label>Date du bilan</label><input type="date" id="bdate" onchange="loadDay()"></div>
+</div>
+<div class="chk-row">
+<label class="chk"><input type="checkbox" id="blith" checked onchange="saveCfg()"> Prod. Lithium Boostée</label>
+<label class="chk"><input type="checkbox" id="bordi" checked onchange="saveCfg()"> Ordi. Anomalies actif</label>
+</div>
+</div>
+<div class="box">
+<h2>🔍 Essais de Recherche d'Anomalies (Scans)</h2>
+<div class="row2">
+<div><label>Nombre d'essais / scans</label><input id="sc_cnt" class="fmt" value="0" oninput="updScans()"></div>
+<div><label>Coût unitaire par essai (Lithium)</label><input id="sc_unit" class="fmt" value="0" oninput="updScans()"></div>
+</div>
+<div id="sc_info" style="font-size:.82rem;color:var(--gd);font-weight:700;margin-top:4px">Total Essais : 0 Li (Coût : 0 MSU)</div>
+</div>
+</div>
+<div>
+<div class="box">
+<h2>➕ Ajouter une Mission (Bulles de récompenses)</h2>
+<div class="row3">
+<div><label>Mode</label><select id="m_mode"><option>PvE</option><option>PvP</option></select></div>
+<div><label>Type</label><select id="m_type"><option>Livraison</option><option>Combat</option></select></div>
+<div><label>Coût Lithium mission</label><input id="m_li" class="fmt" value="0"></div>
+</div>
+<label>Récompenses collectées (remplis uniquement les bulles gagnées) :</label>
+<div class="bulles">
+<div class="bulle"><label style="color:#cbd5e1">⚙️ Métal</label><input id="b_m" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#38bdf8">💎 Cristal</label><input id="b_c" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#34d399">🧪 Deutérium</label><input id="b_d" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#c084fc">🧬 XP FdV</label><input id="b_xp" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#fbbf24">🏺 Artefacts</label><input id="b_art" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#fb923c">📦 Objets / Items</label><input id="b_obj" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#f472b6">⚛️ Antimatière</label><input id="b_am" class="fmt" value="0"></div>
+<div class="bulle"><label style="color:#fde047">⚡ Lithium Bonus</label><input id="b_lib" class="fmt" value="0"></div>
+</div>
+<button class="btn btn-cy" onclick="addM()">➕ Ajouter au bilan du jour</button>
+</div>
+<div class="box">
+<h2><span id="m_title">📋 Missions du jour (0)</span><button class="btn btn-rd" onclick="clearDay()">Vider le jour</button></h2>
+<div id="m_list"></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="s1" class="sec">
+<div class="box">
+<h2>🚀 Flotte Récupérée / Perdue (14 vaisseaux récupérables)</h2>
+<p style="font-size:.78rem;color:var(--mut);margin-bottom:8px">Saisis les quantités gagnées (+) et perdues (-) sur la journée. Valeur calculée automatiquement en MSU (3:2:1).</p>
+<table><thead><tr><th>Vaisseau</th><th>Gagnés (+)</th><th>Perdus (-)</th><th class="num">Valeur MSU</th></tr></thead><tbody id="shp_tb"></tbody></table>
+<div id="shp_tot" style="margin-top:10px;text-align:right;font-weight:700;font-size:.95rem;color:var(--cy)">Total Flotte Nette : 0 MSU</div>
+</div>
+</div>
+
+<div id="s2" class="sec">
+<div class="box">
+<h2>🖼️ Aperçu Bilan JPG Discord (Tableau & % Prod/Jour)</h2>
+<canvas id="cv_jpg" width="900" height="620"></canvas>
+<button class="btn btn-gr" onclick="dlJpg()">⬇️ Télécharger l'image (.jpg) pour Discord</button>
+</div>
+</div>
+
+<div id="s3" class="sec">
+<div class="box">
+<div class="trk-bar">
+<div class="p-btns">
+<button class="p-btn active" id="pb_J" onclick="setPer('J')">J</button>
+<button class="p-btn" id="pb_S" onclick="setPer('S')">S</button>
+<button class="p-btn" id="pb_M" onclick="setPer('M')">M</button>
+<button class="p-btn" id="pb_ALL" onclick="setPer('ALL')">ALL</button>
+</div>
+<div><button class="p-btn" onclick="chMonth(-1)">◀</button> <span id="trk_m" style="font-weight:700;margin:0 8px"></span> <button class="p-btn" onclick="chMonth(1)">▶</button></div>
+<div id="trk_lbl" style="font-size:.82rem;color:var(--cy);font-weight:700"></div>
+</div>
+<div class="cal-bars" id="cal_bars"></div>
+<div class="cal-nums" id="cal_nums"></div>
+<div class="grid2" style="margin:10px 0">
+<div><h3 style="font-size:.85rem;color:var(--mut);text-align:center;margin-bottom:6px">Parts des Gains (MSU)</h3><canvas id="cv_pie" width="320" height="200"></canvas></div>
+<div><h3 style="font-size:.85rem;color:var(--mut);margin-bottom:6px">Vaisseaux Récupérés / Perdus</h3><div class="shp-grid" id="trk_shps"></div></div>
+</div>
+<table><thead><tr><th>Catégorie</th><th class="num">Missions</th><th class="num">Métal</th><th class="num">Cristal</th><th class="num">Deutérium</th><th class="num">MSU (3:2:1)</th><th class="num">Lithium Net</th><th class="num">Artefacts</th></tr></thead><tbody id="trk_tb"></tbody></table>
+<div class="row2" style="margin-top:10px">
+<button class="btn btn-cy" onclick="expJson()">⬇️ Exporter Sauvegarde (.json)</button>
+<button class="btn btn-gd" onclick="document.getElementById('imp_f').click()">📂 Importer Sauvegarde (.json)</button>
+<input type="file" id="imp_f" accept=".json" style="display:none" onchange="impJson(event)">
+</div>
+</div>
+</div>
+
+<div id="s4" class="sec">
+<div class="box">
+<h2>🏆 Alliance Brothers From The Past [BFT] — Code & Podium</h2>
+<label>1. Partage ton bilan cumulé avec l'alliance :</label>
+<button class="btn btn-cy" onclick="copyCode()">📋 Copier mon Code Bilan pour l'Alliance [BFT]</button>
+<input id="my_code" readonly style="margin-top:6px;font-size:.75rem;color:var(--cy)">
+<div id="cp_msg" style="font-size:.78rem;color:var(--gr);margin-top:4px"></div>
+<hr style="border-color:var(--bdr);margin:14px 0">
+<label>2. Colle les codes [ORION-BFT:...] des membres (1 par ligne) pour générer le Podium & les Trophées :</label>
+<textarea id="all_in" rows="4" placeholder="Colle ici les codes [ORION-BFT:...] de tes alliés..."></textarea>
+<button class="btn btn-gd" onclick="calcAlliance()">🏆 Calculer le Classement & les Trophées [BFT]</button>
+<div id="all_out"></div>
+</div>
+</div>
+</div>
+
+<script>
+const SHIPS=[
+["pt","Petit transp.",4000],["gt","Grand transp.",12000],["cle","Ch. léger",4500],["clo","Ch. lourd",12000],
+["cr","Croiseur",30500],["vb","V. bataille",67500],["vc","V. colo",40000],["rec","Recycleur",25000],
+["se","Sonde",1500],["bb","Bombardier",132500],["dst","Destructeur",180000],["traq","Traqueur",135000],
+["fau","Faucheur",215000],["ecl","Éclaireur",35000]
+];
+const $=id=>document.getElementById(id);
+const num=v=>{if(!v)return 0;let s=String(v).replace(/\s/g,'').replace(/,/g,'.');let m=1;if(/k$/i.test(s)){m=1e3;s=s.slice(0,-1)}else if(/m$/i.test(s)){m=1e6;s=s.slice(0,-1)}else if(/g$/i.test(s)){m=1e9;s=s.slice(0,-1)}else{s=String(v).replace(/\./g,'')}let n=parseFloat(s);return isNaN(n)?0:Math.round(n*m)};
+const fmt=n=>{let s=n<0?"-":"";return s+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")};
+const fsh=n=>{let a=Math.abs(n),s=n<0?"-":"";if(a>=1e9)return s+(a/1e9).toFixed(2).replace('.',',')+" G";if(a>=1e6)return s+(a/1e6).toFixed(2).replace('.',',')+" M";if(a>=1e3)return s+(a/1e3).toFixed(1).replace('.',',')+" k";return s+Math.round(a)};
+
+let DB=JSON.parse(localStorage.getItem("orion_bft_db")||"{}");
+let CFG=JSON.parse(localStorage.getItem("orion_bft_cfg")||"{}");
+let PER="J",VM=new Date().getFullYear(),VMO=new Date().getMonth();
+
+function bindFmt(el){
+  el.addEventListener("focus",()=>{if(el.value==="0")el.value=""});
+  el.addEventListener("blur",()=>{if(el.value.trim()==="")el.value="0";updBulle(el)});
+  el.addEventListener("input",()=>{
+    let raw=el.value.replace(/[^0-9]/g,"");
+    el.value=raw?fmt(parseInt(raw,10)):"";
+    updBulle(el);
+  });
+}
+function updBulle(el){
+  let p=el.closest(".bulle");
+  if(p){if(num(el.value)>0)p.classList.add("has-val");else p.classList.remove("has-val")}
+}
+
+function init(){
+  let today=new Date().toISOString().slice(0,10);
+  $("bdate").value=today;
+  if(CFG.pseudo)$("pseudo").value=CFG.pseudo;
+  if(CFG.uni)$("uni").value=CFG.uni;
+  if(CFG.cls)$("cls").value=CFG.cls;
+  if(CFG.mm)$("mm").value=CFG.mm;
+  if(CFG.mc)$("mc").value=CFG.mc;
+  if(CFG.md)$("md").value=CFG.md;
+  if(CFG.fuel!==undefined)$("fuel").value=CFG.fuel;
+  if(CFG.fcost)$("fcost").value=CFG.fcost;
+  if(CFG.lprod)$("lprod").value=CFG.lprod;
+  if(CFG.bres)$("bres").value=CFG.bres;
+  if(CFG.bshp)$("bshp").value=CFG.bshp;
+  if(CFG.blith!==undefined)$("blith").checked=CFG.blith;
+  if(CFG.bordi!==undefined)$("bordi").checked=CFG.bordi;
+
+  let tb=$("shp_tb");
+  SHIPS.forEach(s=>{
+    let tr=document.createElement("tr");
+    tr.innerHTML=`<td>${s[1]}</td><td><input id="sg_${s[0]}" class="fmt" value="0" oninput="updShp()"></td><td><input id="sp_${s[0]}" class="fmt" value="0" oninput="updShp()"></td><td class="num" id="sv_${s[0]}">0</td>`;
+    tb.appendChild(tr);
+  });
+  document.querySelectorAll(".fmt").forEach(bindFmt);
+  loadDay();
+}
+
+function saveCfg(){
+  CFG={pseudo:$("pseudo").value,uni:$("uni").value,cls:$("cls").value,mm:$("mm").value,mc:$("mc").value,md:$("md").value,fuel:$("fuel").value,fcost:$("fcost").value,lprod:$("lprod").value,bres:$("bres").value,bshp:$("bshp").value,blith:$("blith").checked,bordi:$("bordi").checked};
+  localStorage.setItem("orion_bft_cfg",JSON.stringify(CFG));
+  renderAll();
+}
+
+function getDay(d){
+  if(!DB[d])DB[d]={m:[],s:{},sc_cnt:0,sc_unit:0};
+  if(DB[d].sc_cnt===undefined)DB[d].sc_cnt=0;
+  if(DB[d].sc_unit===undefined)DB[d].sc_unit=0;
+  return DB[d];
+}
+function saveDB(){localStorage.setItem("orion_bft_db",JSON.stringify(DB));}
+
+function loadDay(){
+  let d=$("bdate").value,day=getDay(d);
+  $("sc_cnt").value=fmt(day.sc_cnt);
+  $("sc_unit").value=fmt(day.sc_unit);
+  SHIPS.forEach(s=>{
+    let v=day.s[s[0]]||[0,0];
+    $("sg_"+s[0]).value=fmt(v[0]);
+    $("sp_"+s[0]).value=fmt(v[1]);
+  });
+  updScans(true);
+  updShp(true);
+  renderMissions();
+  renderAll();
+}
+
+function updScans(skipSave){
+  let d=$("bdate").value,day=getDay(d);
+  let c=num($("sc_cnt").value),u=num($("sc_unit").value);
+  day.sc_cnt=c;day.sc_unit=u;
+  let totLi=c*u,msu=liToMsu(totLi);
+  $("sc_info").textContent=`Total Essais : ${fmt(totLi)} Li (${c} × ${fmt(u)} | Coût : -${fmt(msu)} MSU)`;
+  if(!skipSave){saveDB();renderAll();}
+}
+
+function addM(){
+  let d=$("bdate").value,day=getDay(d);
+  let item={
+    mode:$("m_mode").value,type:$("m_type").value,li:num($("m_li").value),
+    m:num($("b_m").value),c:num($("b_c").value),d:num($("b_d").value),
+    xp:num($("b_xp").value),art:num($("b_art").value),obj:num($("b_obj").value),
+    am:num($("b_am").value),lib:num($("b_lib").value)
+  };
+  day.m.push(item);
+  ["m_li","b_m","b_c","b_d","b_xp","b_art","b_obj","b_am","b_lib"].forEach(id=>{$(id).value="0";updBulle($(id))});
+  saveDB();renderMissions();renderAll();
+}
+
+function delM(i){
+  let d=$("bdate").value;
+  getDay(d).m.splice(i,1);
+  saveDB();renderMissions();renderAll();
+}
+
+function clearDay(){
+  let d=$("bdate").value;
+  DB[d]={m:[],s:{},sc_cnt:0,sc_unit:0};
+  saveDB();loadDay();
+}
+
+function renderMissions(){
+  let d=$("bdate").value,list=getDay(d).m;
+  $("m_title").textContent=`📋 Missions du jour (${list.length})`;
+  let box=$("m_list");box.innerHTML="";
+  list.forEach((x,i)=>{
+    let pts=[];
+    if(x.m)pts.push(fmt(x.m)+" M");if(x.c)pts.push(fmt(x.c)+" C");if(x.d)pts.push(fmt(x.d)+" D");
+    if(x.xp)pts.push(fmt(x.xp)+" XP");if(x.art)pts.push(fmt(x.art)+" Art");if(x.obj)pts.push(fmt(x.obj)+" Obj");
+    if(x.am)pts.push(fmt(x.am)+" AM");if(x.lib)pts.push("+"+fmt(x.lib)+" Li");
+    let div=document.createElement("div");div.className="m-item";
+    div.innerHTML=`<div><span class="badge ${x.mode==='PvE'?'b-pve':'b-pvp'}">${x.mode}</span><span class="badge b-typ">${x.type}</span><b>${pts.join(" • ")||"Aucune ressource"}</b> <span style="color:var(--mut)">(Coût: ${fmt(x.li)} Li)</span></div><button class="btn btn-rd" onclick="delM(${i})">✕</button>`;
+    box.appendChild(div);
+  });
+}
+
+function updShp(skipSave){
+  let d=$("bdate").value,day=getDay(d),tot=0;
+  SHIPS.forEach(s=>{
+    let g=num($("sg_"+s[0]).value),p=num($("sp_"+s[0]).value);
+    day.s[s[0]]=[g,p];
+    let v=(g-p)*s[2];tot+=v;
+    let el=$("sv_"+s[0]);el.textContent=(v>0?"+":"")+fmt(v);
+    el.className="num "+(v>0?"pos":v<0?"neg":"");
+  });
+  $("shp_tot").textContent=`Total Flotte Nette : ${(tot>0?"+":"")+fmt(tot)} MSU`;
+  if(!skipSave){saveDB();renderAll();}
+}
+
+function liToMsu(li){
+  let mult=parseFloat($("fuel").value)||0,fc=num($("fcost").value),lp=num($("lprod").value);
+  if(mult===0||lp<=0)return 0;
+  return Math.round(li*(fc/lp)*mult);
+}
+
+function aggDays(keys){
+  let r={cnt:0,m:0,c:0,d:0,xp:0,art:0,obj:0,am:0,lib:0,liM:0,scCnt:0,scLi:0,shpMsu:0,shps:{}};
+  SHIPS.forEach(s=>r.shps[s[0]]=0);
+  keys.forEach(k=>{
+    let day=DB[k];if(!day)return;
+    r.cnt+=day.m.length;
+    r.scCnt+=(day.sc_cnt||0);
+    r.scLi+=((day.sc_cnt||0)*(day.sc_unit||0));
+    day.m.forEach(x=>{
+      r.m+=x.m;r.c+=x.c;r.d+=x.d;r.xp+=x.xp;r.art+=x.art;r.obj+=x.obj;r.am+=x.am;r.lib+=x.lib;r.liM+=x.li;
+    });
+    SHIPS.forEach(s=>{
+      let v=(day.s&&day.s[s[0]])?day.s[s[0]]:[0,0];
+      let net=v[0]-v[1];
+      r.shps[s[0]]+=net;
+      r.shpMsu+=net*s[2];
+    });
+  });
+  r.gainMsu=Math.round(r.m + r.c*1.5 + r.d*3);
+  r.liSpent=r.liM+r.scLi;
+  r.liNet=r.lib-r.liSpent;
+  r.liCostMsu=liToMsu(Math.max(0,r.liSpent-r.lib));
+  r.netMsu=r.gainMsu+r.shpMsu-r.liCostMsu;
+  return r;
+}
+
+function sw(idx){
+  document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",i===idx));
+  document.querySelectorAll(".sec").forEach((s,i)=>s.classList.toggle("active",i===idx));
+  renderAll();
+}
+
+function renderAll(){
+  drawJpg();
+  renderTracker();
+  updMyCode();
+}
+
+function drawJpg(){
+  let d=$("bdate").value,day=getDay(d),r=aggDays([d]);
+  let cv=$("cv_jpg"),ctx=cv.getContext("2d");
+  let rows=[];
+  day.m.forEach((x,i)=>{
+    let g=[];
+    if(x.m)g.push("+"+fmt(x.m)+" M");if(x.c)g.push("+"+fmt(x.c)+" C");if(x.d)g.push("+"+fmt(x.d)+" D");
+    if(x.art)g.push("+"+fmt(x.art)+" Art");if(x.xp)g.push("+"+fmt(x.xp)+" XP");if(x.obj)g.push("+"+fmt(x.obj)+" Obj");if(x.am)g.push("+"+fmt(x.am)+" AM");
+    let typ=x.m&&!x.c&&!x.d?"Métal":x.c&&!x.m&&!x.d?"Cristal":x.d&&!x.m&&!x.c?"Deutérium":"Mix / Bonus";
+    rows.push([`${i+1}. ${x.type} (${x.mode}) : ${typ}`,g.join(" | ")||"Bonus Li",fsh(x.li)]);
+  });
+  if(r.scCnt>0||r.scLi>0)rows.push([`🔍 Essais / Scans (${r.scCnt} recherches)`,"Coût recherche",fsh(r.scLi)]);
+  if(r.shpMsu!==0)rows.push([`🚀 Flotte Nette PvP/PvE`,(r.shpMsu>0?"+":"")+fsh(r.shpMsu)+" MSU","—"]);
+
+  let H=350+rows.length*38;
+  cv.height=Math.max(460,H);
+  let W=cv.width;
+  let grd=ctx.createLinearGradient(0,0,W,cv.height);
+  grd.addColorStop(0,"#070d19");grd.addColorStop(1,"#0f1c33");
+  ctx.fillStyle=grd;ctx.fillRect(0,0,W,cv.height);
+  ctx.strokeStyle="#00e5ff";ctx.lineWidth=3;ctx.strokeRect(10,10,W-20,cv.height-20);
+
+  let dt=new Date(d+"T12:00:00");
+  let dStr=dt.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}).toUpperCase();
+  ctx.fillStyle="#ffffff";ctx.font="bold 28px Segoe UI,Arial";ctx.textAlign="center";
+  ctx.fillText(`🚀 BILAN ANOMALIES ORION — ${dStr} 🚀`,W/2,52);
+  ctx.fillStyle="#38bdf8";ctx.font="bold 15px Segoe UI,Arial";
+  ctx.fillText(`OGAME • UNIVERS ${$("uni").value.toUpperCase()} • ${$("cls").value.toUpperCase()} • ${$("pseudo").value} [BFT]`,W/2,78);
+
+  let bst=[];
+  if($("blith").checked)bst.push("Prod. Lithium Boostée");
+  if($("bres").value!=="Aucun")bst.push("Ressources "+$("bres").value);
+  if($("bshp").value!=="Aucun")bst.push("Vaisseaux "+$("bshp").value);
+  if($("bordi").checked)bst.push("Ordi. Anomalies");
+  ctx.fillStyle="#fbbf24";ctx.font="bold 13px Segoe UI,Arial";
+  ctx.fillText(`⚡ BOOSTERS : ${bst.join(" • ")||"Aucun"}`,W/2,102);
+
+  let y=122,x1=35,w1=300,x2=335,w2=395,x3=730,w3=135;
+  ctx.fillStyle="#162544";ctx.fillRect(x1,y,W-70,36);
+  ctx.fillStyle="#38bdf8";ctx.font="bold 14px Segoe UI,Arial";
+  ctx.textAlign="left";ctx.fillText("MISSION",x1+14,y+23);
+  ctx.textAlign="center";ctx.fillText("GAIN",x2+w2/2,y+23);
+  ctx.fillText("LITHIUM",x3+w3/2,y+23);
+  y+=36;
+
+  rows.forEach((rw,idx)=>{
+    ctx.fillStyle=idx%2===0?"#0d172a":"#111e36";
+    ctx.fillRect(x1,y,W-70,36);
+    ctx.strokeStyle="#1e325c";ctx.lineWidth=1;ctx.strokeRect(x1,y,W-70,36);
+    ctx.fillStyle="#e2e8f0";ctx.font="bold 14px Segoe UI,Arial";
+    ctx.textAlign="left";ctx.fillText(rw[0].slice(0,34),x1+12,y+23);
+    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.fillText(rw[1],x2+w2/2,y+23);
+    ctx.fillStyle="#cbd5e1";ctx.fillText(rw[2],x3+w3/2,y+23);
+    y+=36;
+  });
+
+  y+=16;
+  let bh=185;
+  ctx.fillStyle="#0a1222";ctx.fillRect(45,y,W-90,bh);
+  ctx.strokeStyle="#f59e0b";ctx.lineWidth=2.5;ctx.strokeRect(45,y,W-90,bh);
+
+  let pm=num($("mm").value),pc=num($("mc").value),pd=num($("md").value);
+  let pctM=pm>0?((r.m/pm)*100).toFixed(2).replace('.',','):"0,00";
+  let pctC=pc>0?((r.c/pc)*100).toFixed(2).replace('.',','):"0,00";
+  let pctD=pd>0?((r.d/pd)*100).toFixed(2).replace('.',','):"0,00";
+
+  ctx.textAlign="center";
+  ctx.fillStyle="#e2e8f0";ctx.font="bold 16px Segoe UI,Arial";
+  ctx.fillText(`⚙️ TOTAL MÉTAL : +${fmt(r.m)} (+${pctM} % prod/jour)`,W/2,y+30);
+  ctx.fillStyle="#38bdf8";
+  ctx.fillText(`💎 TOTAL CRISTAL : +${fmt(r.c)} (+${pctC} % prod/jour)`,W/2,y+56);
+  ctx.fillStyle="#34d399";
+  ctx.fillText(`🧪 TOTAL DEUTÉRIUM : +${fmt(r.d)} (+${pctD} % prod/jour)`,W/2,y+82);
+  ctx.fillStyle="#fbbf24";ctx.font="bold 15px Segoe UI,Arial";
+  ctx.fillText(`🔋 LITHIUM NET : ${fsh(Math.max(0,r.liSpent-r.lib))} (${r.cnt} missions, ${r.scCnt} essais • Coût: ${fsh(r.liCostMsu)} MSU)`,W/2,y+110);
+  ctx.fillStyle="#c084fc";ctx.font="bold 14px Segoe UI,Arial";
+  ctx.fillText(`🏺 BONUS : ${fmt(r.art)} Art • ${fmt(r.xp)} XP FdV • ${fmt(r.obj)} Obj • ${fmt(r.am)} AM • Flotte: ${(r.shpMsu>=0?"+":"")+fsh(r.shpMsu)} MSU`,W/2,y+136);
+  ctx.fillStyle=r.netMsu>=0?"#10b981":"#ef4444";ctx.font="bold 19px Segoe UI,Arial";
+  ctx.fillText(`⭐ BÉNÉFICE NET RÉEL MSU (3:2:1) : ${(r.netMsu>=0?"+":"")+fsh(r.netMsu)} MSU`,W/2,y+168);
+}
+
+function dlJpg(){
+  let a=document.createElement("a");
+  a.download=`Bilan_Orion_${$("pseudo").value}_${$("bdate").value}.jpg`;
+  a.href=$("cv_jpg").toDataURL("image/jpeg",0.92);
+  a.click();
+}
+
+function setPer(p){
+  PER=p;
+  document.querySelectorAll(".p-btn").forEach(b=>b.classList.remove("active"));
+  $("pb_"+p).classList.add("active");
+  renderTracker();
+}
+function chMonth(dir){
+  VMO+=dir;
+  if(VMO<0){VMO=11;VM--}else if(VMO>11){VMO=0;VM++}
+  renderTracker();
+}
+
+function renderTracker(){
+  let mNames=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  $("trk_m").textContent=`${mNames[VMO]} ${VM}`;
+  let selD=$("bdate").value;
+  let bars=$("cal_bars"),nums=$("cal_nums");
+  bars.innerHTML="";nums.innerHTML="";
+
+  let vals=[],maxV=1;
+  for(let i=1;i<=31;i++){
+    let ds=`${VM}-${String(VMO+1).padStart(2,"0")}-${String(i).padStart(2,"0")}`;
+    let v=DB[ds]?aggDays([ds]).netMsu:0;
+    vals.push([ds,v]);
+    if(Math.abs(v)>maxV)maxV=Math.abs(v);
+  }
+  vals.forEach((it,idx)=>{
+    let h=it[1]===0?4:Math.max(10,Math.round((Math.abs(it[1])/maxV)*95));
+    let w=document.createElement("div");w.className="cbar-wrap";
+    let b=document.createElement("div");b.className="cbar"+(it[0]===selD?" sel":"");
+    b.style.height=h+"px";
+    b.style.background=it[1]>0?"#10b981":it[1]<0?"#ef4444":"#1e293b";
+    w.onclick=()=>{$("bdate").value=it[0];loadDay();};
+    w.appendChild(b);bars.appendChild(w);
+    let n=document.createElement("div");n.textContent=idx+1;nums.appendChild(n);
+  });
+
+  let keys=[];
+  if(PER==="J"){keys=[selD];$("trk_lbl").textContent="Jour : "+selD;}
+  else if(PER==="S"){
+    let dt=new Date(selD+"T12:00:00"),day=dt.getDay()||7;
+    dt.setDate(dt.getDate()-day+1);
+    for(let i=0;i<7;i++){keys.push(dt.toISOString().slice(0,10));dt.setDate(dt.getDate()+1);}
+    $("trk_lbl").textContent="Semaine en cours";
+  }else if(PER==="M"){
+    let pfx=`${VM}-${String(VMO+1).padStart(2,"0")}`;
+    keys=Object.keys(DB).filter(k=>k.startsWith(pfx));
+    $("trk_lbl").textContent=`Mois : ${mNames[VMO]} ${VM}`;
+  }else{keys=Object.keys(DB);$("trk_lbl").textContent="Cumul Total (ALL)";}
+
+  let r=aggDays(keys);
+  drawPie(r);
+
+  let sg=$("trk_shps");sg.innerHTML="";
+  SHIPS.forEach(s=>{
+    let v=r.shps[s[0]]||0;
+    sg.innerHTML+=`<div class="shp-cell"><span>${s[1]}</span><span class="${v>0?'pos':v<0?'neg':''}">${(v>0?"+":"")+fmt(v)}</span></div>`;
+  });
+
+  let avg=r.cnt>0?Math.round(r.netMsu/r.cnt):0;
+  $("trk_tb").innerHTML=`
+  <tr><td>Missions & Essais (${r.scCnt} scans)</td><td class="num">${r.cnt}</td><td class="num pos">+${fmt(r.m)}</td><td class="num pos">+${fmt(r.c)}</td><td class="num pos">+${fmt(r.d)}</td><td class="num pos">+${fmt(r.gainMsu)}</td><td class="num pos">+${fmt(r.lib)}</td><td class="num pos">+${fmt(r.art)}</td></tr>
+  <tr><td>Flotte nette (PvP)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num ${r.shpMsu>=0?'pos':'neg'}">${(r.shpMsu>=0?"+":"")+fmt(r.shpMsu)}</td><td class="num">—</td><td class="num">—</td></tr>
+  <tr><td>Consommation Lithium</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num neg">-${fmt(r.liCostMsu)}</td><td class="num neg">-${fmt(r.liSpent)}</td><td class="num">—</td></tr>
+  <tr><td>Moyenne / mission</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">${fmt(avg)}</td><td class="num">—</td><td class="num">—</td></tr>
+  <tr style="background:#0b1120;font-weight:700"><td>TOTAL NET</td><td class="num">${r.cnt}</td><td class="num">${fmt(r.m)}</td><td class="num">${fmt(r.c)}</td><td class="num">${fmt(r.d)}</td><td class="num ${r.netMsu>=0?'pos':'neg'}">${(r.netMsu>=0?"+":"")+fmt(r.netMsu)}</td><td class="num ${r.liNet>=0?'pos':'neg'}">${fmt(r.liNet)}</td><td class="num">${fmt(r.art)}</td></tr>`;
+}
+
+function drawPie(r){
+  let cv=$("cv_pie"),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  let vm=r.m,vc=r.c*1.5,vd=r.d*3,tot=vm+vc+vd;
+  let cx=95,cy=100,rad=72;
+  if(tot<=0){
+    ctx.fillStyle="#1e293b";ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#94a3b8";ctx.font="12px Arial";ctx.textAlign="center";ctx.fillText("Aucune donnée",cx,cy+4);
+    return;
+  }
+  let parts=[["Métal",vm,"#94a3b8"],["Cristal",vc,"#00e5ff"],["Deut",vd,"#10b981"]],ang=-Math.PI/2;
+  parts.forEach((p,i)=>{
+    let sl=(p[1]/tot)*Math.PI*2;
+    ctx.fillStyle=p[2];ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,rad,ang,ang+sl);ctx.closePath();ctx.fill();
+    ang+=sl;
+    let pct=Math.round((p[1]/tot)*100);
+    ctx.fillStyle=p[2];ctx.fillRect(190,55+i*32,12,12);
+    ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.textAlign="left";
+    ctx.fillText(`${p[0]} (${pct}%)`,208,65+i*32);
+  });
+}
+
+function expJson(){
+  let a=document.createElement("a");
+  a.download=`Sauvegarde_Orion_${$("pseudo").value}_${$("bdate").value}.json`;
+  a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({cfg:CFG,db:DB}));
+  a.click();
+}
+function impJson(e){
+  let f=e.target.files[0];if(!f)return;
+  let rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      let d=JSON.parse(ev.target.result);
+      if(d.db)DB=d.db;if(d.cfg)CFG=d.cfg;
+      saveDB();localStorage.setItem("orion_bft_cfg",JSON.stringify(CFG));
+      init();alert("Sauvegarde importée avec succès !");
+    }catch(err){alert("Fichier JSON invalide.");}
+  };
+  rd.readAsText(f);
+}
+
+function updMyCode(){
+  let r=aggDays(Object.keys(DB));
+  let obj={u:$("pseudo").value||"Joueur",msu:r.netMsu,art:r.art,shp:r.shpMsu,cnt:r.cnt};
+  let b64=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  $("my_code").value=`[ORION-BFT:${b64}]`;
+}
+function copyCode(){
+  updMyCode();
+  let el=$("my_code");el.select();el.setSelectionRange(0,99999);
+  try{navigator.clipboard.writeText(el.value)}catch(e){}
+  document.execCommand("copy");
+  $("cp_msg").textContent="✅ Code Bilan [BFT] copié ! Colle-le sur Discord.";
+}
+function calcAlliance(){
+  let lines=$("all_in").value.split(/\n+/),arr=[];
+  lines.forEach(l=>{
+    let m=l.match(/\[ORION-BFT:([A-Za-z0-9+/=]+)\]/);
+    if(m){try{arr.push(JSON.parse(decodeURIComponent(escape(atob(m[1])))))}catch(e){}}
+  });
+  if(!arr.length){$("all_out").innerHTML="<p style='color:var(--rd);margin-top:8px'>Aucun code [ORION-BFT:...] valide détecté.</p>";return;}
+  arr.sort((a,b)=>b.msu-a.msu);
+  let topArt=[...arr].sort((a,b)=>b.art-a.art)[0];
+  let topShp=[...arr].sort((a,b)=>b.shp-a.shp)[0];
+  let topCnt=[...arr].sort((a,b)=>b.cnt-a.cnt)[0];
+
+  let html=`<div class="podium">`;
+  [1,0,2].forEach(idx=>{
+    if(!arr[idx])return;
+    let med=idx===0?"🥇 1er":idx===1?"🥈 2e":"🥉 3e";
+    html+=`<div class="pod-card"><div style="font-size:1.2rem">${med}</div><div style="font-weight:700;color:var(--cy);margin:4px 0">${arr[idx].u}</div><div class="pos">${fsh(arr[idx].msu)} MSU</div></div>`;
+  });
+  html+=`</div><div class="trophies">
+  <div class="trp-card"><div>🏺 Chasseur d'Artefacts</div><b>${topArt.u}</b><div style="color:var(--gd)">${fmt(topArt.art)} Art</div></div>
+  <div class="trp-card"><div>🚀 Pilote PvP / Flotte</div><b>${topShp.u}</b><div style="color:var(--cy)">${fsh(topShp.shp)} MSU</div></div>
+  <div class="trp-card"><div>🔥 Explorateur Assidu</div><b>${topCnt.u}</b><div style="color:var(--gr)">${topCnt.cnt} missions</div></div>
+  </div><table style="margin-top:10px"><thead><tr><th>#</th><th>Joueur</th><th class="num">Missions</th><th class="num">Artefacts</th><th class="num">Bénéfice Net MSU</th></tr></thead><tbody>`;
+  arr.forEach((p,i)=>html+=`<tr><td>${i+1}</td><td><b>${p.u}</b></td><td class="num">${p.cnt}</td><td class="num">${fmt(p.art)}</td><td class="num pos">${fsh(p.msu)}</td></tr>`);
+  html+="</tbody></table>";
+  $("all_out").innerHTML=html;
+}
+
+window.onload=init;
+</script>
+</body>
+</html>

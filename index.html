@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ORION BILAN PRO [BFTP] - Levoldemort</title>
+<meta name="claude:search" content="Outil de bilan des anomalies OGame Orion. On scanne des captures, on suit ses gains, sa flotte et sa rentabilité Lithium. Thème spatial sombre.">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
@@ -47,7 +48,7 @@ canvas{max-width:100%;border-radius:10px;background:#070b14;border:1px solid var
 .pod-1{border-color:#fbbf24;background:rgba(251,191,36,.12)}.pod-2{border-color:#cbd5e1;background:rgba(203,213,225,.08)}.pod-3{border-color:#d97706;background:rgba(217,119,6,.1)}
 .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.badge{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);border-radius:9px;padding:8px;font-size:.78rem}
 .ess-sum{margin-top:8px;padding:7px 10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:8px;font-size:.8rem;color:#fcd34d;font-weight:700}
-.ai-box{border:1px solid var(--cy);background:linear-gradient(145deg,#101c33,#0c1526)}.ai-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ai-box{border:1px solid var(--cy);background:linear-gradient(145deg,#101c33,#0c1526)}.ai-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:6px}
 .ai-paste{background:var(--card2);border:2px dashed var(--cy);border-radius:10px;padding:10px;text-align:center;font-size:.8rem;color:var(--cy);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:46px}
 .ai-btn-lbl{background:linear-gradient(135deg,#0284c7,#00e5ff);color:#05101f;border-radius:10px;padding:10px;text-align:center;font-size:.82rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:46px}
 .ai-status{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.8rem;display:none;font-weight:600}
@@ -67,6 +68,8 @@ header{background:rgba(15,23,42,.82)}.tab{background:rgba(17,25,44,.88)}.box{bac
 #bilanCv{width:100%;height:auto;max-height:85vh;object-fit:contain;background:transparent;border:none}
 @media (min-width:820px){#sec0.active,#sec4.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}}
 @media (max-width:520px){.tab{min-width:0;font-size:.72rem;padding:10px 3px}}
+.ai-refresh{min-height:46px}.ai-prog{height:8px;margin-top:6px;background:var(--card2);border-radius:5px;overflow:hidden}.ai-prog div{height:100%;width:0;background:var(--cy);transition:width .3s}
+.rec-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rec-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px;margin-top:10px}.rec-charts>div{min-width:0}.rec-charts h3{font-size:.8rem;color:var(--gd);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -108,11 +111,14 @@ header{background:rgba(15,23,42,.82)}.tab{background:rgba(17,25,44,.88)}.box{bac
     <div class="ai-actions">
       <div class="ai-btn-lbl" onclick="openAiPicker()">📸 Importer Capture</div>
       <div class="ai-paste" tabindex="0" onclick="pasteFromClipboard()">📋 Coller Capture</div>
+      <button type="button" class="btn btn-sm btn-gd ai-refresh" onclick="refreshScanner()">🔄 Rafraîchir</button>
     </div>
-    <input type="file" id="aiFile" accept="image/*" style="display:none" onchange="onAiFile(this)">
+    <input type="file" id="aiFile" multiple accept="image/*" style="display:none" onchange="onAiFile(this)">
     <div class="ai-status" id="aiStatus"></div>
+    <div class="ai-prog" id="aiProg" style="display:none"><div></div></div>
     <div class="ai-paste" id="pasteZone" contenteditable="true" style="display:none;margin-top:8px;min-height:70px;outline:none;-webkit-user-select:text;user-select:text" oninput="onPasteZoneInput()"></div>
     <div class="ess-sum" id="aiRecap" style="display:none"></div>
+    <div id="aiBatch" style="display:none;margin-top:8px"></div>
     <div style="text-align:center"><img id="aiPreview" class="ai-prev" alt="Aperçu"></div>
   </div>
   <div class="box">
@@ -183,14 +189,40 @@ header{background:rgba(15,23,42,.82)}.tab{background:rgba(17,25,44,.88)}.box{bac
       <label class="btn btn-sm btn-gd" style="cursor:pointer">📂 Importer (.json)<input type="file" accept=".json" style="display:none" onchange="impJson(event)"></label>
     </div>
   </div>
+  <div class="box">
+    <h2><span>🏅 Records Personnels, Rentabilité & Graphiques</span></h2>
+    <div class="rec-cards" id="recCards"></div>
+    <div class="rec-charts">
+      <div><h3>📈 Gains nets par jour (MSU)</h3><div id="chGain"></div></div>
+      <div><h3>⚡ Rentabilité (MSU / 1M Lithium)</h3><div id="chRatio"></div></div>
+    </div>
+    <p class="m-sub" style="margin-top:8px">🟢 gains ≥ 3× le coût du Lithium • 🟠 rentable • 🔴 à perte</p>
+  </div>
 </div>
 <div class="sec" id="sec4">
   <div class="box">
     <h2><span>🏆 Records Alliance [BFTP] en Direct</span><button class="btn btn-sm btn-gd" onclick="loadLiveAlly()">🔄 Actualiser</button></h2>
     <p style="font-size:.76rem;color:var(--mut)">Envoie ton total cumulé dans la base commune de l'alliance et affiche le podium en temps réel.</p>
+    <input type="password" id="allyCode" placeholder="🔑 Mon code membre secret" autocomplete="off" style="margin:8px 0" oninput="store.setItem('orion_member_code',this.value.trim())">
     <button class="btn btn-gn" onclick="syncLiveAlly()">🚀 Envoyer / Mettre à jour mon score [BFTP]</button>
     <div class="ai-status" id="liveStatus"></div>
     <div id="liveOut" style="margin-top:10px"></div>
+  </div>
+  <div class="box">
+    <h2><span>🔐 Administration</span><button class="btn btn-sm btn-gd" onclick="admBox.hidden=!admBox.hidden">Ouvrir / Fermer</button></h2>
+    <div id="admBox" hidden>
+      <div id="admLogin">
+        <input type="email" id="admMail" placeholder="Adresse email" autocomplete="username" style="margin-bottom:6px">
+        <input type="password" id="admPass" placeholder="Mot de passe" autocomplete="current-password" style="margin-bottom:6px">
+        <button class="btn btn-gn" onclick="admConnect('login')">Se connecter</button>
+        <details style="margin-top:8px"><summary style="cursor:pointer;font-size:.76rem;color:var(--mut)">Première fois : créer le compte</summary>
+          <input type="text" id="admAct" placeholder="Code d'activation" style="margin:6px 0">
+          <button class="btn btn-gd" onclick="admConnect('creer')">Créer mon compte administrateur</button>
+        </details>
+      </div>
+      <div id="admPanel" hidden></div>
+      <div class="ai-status" id="admStatus"></div>
+    </div>
   </div>
   <div class="box">
     <h2><span>📋 Secours : Partage Manuel par Code</span></h2>
@@ -212,9 +244,10 @@ function cvRow(ctx,parts,x,y,maxW,h,sep){const wOf=p=>{const i=ICO_IMG[p.k];retu
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SHIPS=[{id:'cl',n:'Ch. léger',s:'Ch. léger',m:3000,c:1000,d:0},{id:'clo',n:'Ch. lourd',s:'Ch. lourd',m:6000,c:4000,d:0},{id:'cr',n:'Croiseur',s:'Croiseur',m:20000,c:7000,d:2000},{id:'vb',n:'V. bataille',s:'V. bataille',m:45000,c:15000,d:0},{id:'tr',n:'Traqueur',s:'Traqueur',m:30000,c:40000,d:15000},{id:'bo',n:'Bombardier',s:'Bombardier',m:50000,c:25000,d:15000},{id:'de',n:'Destructeur',s:'Destructeur',m:60000,c:50000,d:15000},{id:'fa',n:'Faucheur',s:'Faucheur',m:85000,c:55000,d:20000},{id:'ec',n:'Éclaireur',s:'Éclaireur',m:8000,c:15000,d:8000},{id:'pt',n:'Petit transp.',s:'Petit transp.',m:2000,c:2000,d:0},{id:'gt',n:'Grand transp.',s:'Grand transp.',m:6000,c:6000,d:0},{id:'vc',n:'V. colo',s:'V. colo',m:10000,c:20000,d:10000},{id:'re',n:'Recycleur',s:'Recycleur',m:10000,c:6000,d:2000},{id:'so',n:'Sonde',s:'Sonde',m:0,c:1000,d:0}];
+const store=(()=>{try{localStorage.getItem('x');return localStorage;}catch(e){const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v);}};}})();
 const KEY='orion_bftp_v1',API_KEY_STORAGE='orion_gemini_key';
 const ALLY_URL=['https:/','/script.google','.com/macros/s/','AKfycbyNqZ-HK8K4HleqSYQXLwCnQS6YrTz0lex-oi9pkgEpEiKHL_FRp7GxhY6QwGnRgMh09w','/exec'].join('');
-let db=JSON.parse(localStorage.getItem(KEY)||'null')||{cfg:{},days:{}},trkMode='J',trkMonth=new Date();
+let db=JSON.parse(store.getItem(KEY)||'null')||{cfg:{},days:{}},trkMode='J',trkMonth=new Date();
 const msuShip=s=>s.m+s.c*1.5+s.d*3;
 function pNum(v){if(typeof v==='number')return v;let s=String(v||'0').trim().toLowerCase().replace(/\s/g,''),m=1;if(s.endsWith('g')){m=1e9;s=s.slice(0,-1);}else if(s.endsWith('m')){m=1e6;s=s.slice(0,-1);}else if(s.endsWith('k')){m=1e3;s=s.slice(0,-1);}s=m>1?s.replace(',','.'):s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*m)||0;}
 const fInt=n=>Math.round(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
@@ -225,11 +258,11 @@ const fmtBub=(el,b)=>{fmtIn(el);document.getElementById(b).classList.toggle('has
 const setPill=(g,el)=>{document.querySelectorAll('#'+g+' .pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');};
 const setPillByText=(g,t)=>{document.querySelectorAll('#'+g+' .pill').forEach(p=>{if(p.textContent.trim().toLowerCase()===t.trim().toLowerCase())setPill(g,p);});};
 const getPill=g=>{const a=document.querySelector('#'+g+' .pill.active');return a?a.textContent:'';};
-const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const save=()=>store.setItem(KEY,JSON.stringify(db));
 function saveCfg(){db.cfg={pName:pName.value,pUni:pUni.value,pClass:pClass.value,mMet:mMet.value,mCri:mCri.value,mDeu:mDeu.value,liFuel:liFuel.value,liCostH:liCostH.value,liProdH:liProdH.value,bRes:bRes.value,bShip:bShip.value,chkLi2:chkLi2.checked,chkOrd:chkOrd.checked};save();updEss();renderAll();}
-function loadCfg(){const c=db.cfg||{};['pName','pUni','pClass','mMet','mCri','mDeu','liFuel','liCostH','liProdH','bRes','bShip'].forEach(k=>{if(c[k]!==undefined)document.getElementById(k).value=c[k];});if(c.chkLi2!==undefined)chkLi2.checked=c.chkLi2;if(c.chkOrd!==undefined)chkOrd.checked=c.chkOrd;if(!curDate.value)curDate.value=today();const sk=localStorage.getItem(API_KEY_STORAGE)||'';geminiKey.value=sk;if(!sk)aiCfgBox.style.display='block';}
+function loadCfg(){const c=db.cfg||{};['pName','pUni','pClass','mMet','mCri','mDeu','liFuel','liCostH','liProdH','bRes','bShip'].forEach(k=>{if(c[k]!==undefined)document.getElementById(k).value=c[k];});if(c.chkLi2!==undefined)chkLi2.checked=c.chkLi2;if(c.chkOrd!==undefined)chkOrd.checked=c.chkOrd;if(!curDate.value)curDate.value=today();const sk=store.getItem(API_KEY_STORAGE)||'';geminiKey.value=sk;if(!sk)aiCfgBox.style.display='block';}
 const toggleAiCfg=()=>aiCfgBox.style.display=aiCfgBox.style.display==='block'?'none':'block';
-const saveApiKey=()=>localStorage.setItem(API_KEY_STORAGE,geminiKey.value.trim());
+const saveApiKey=()=>store.setItem(API_KEY_STORAGE,geminiKey.value.trim());
 const setAiStatus=(t,m)=>{aiStatus.style.display='';aiStatus.className='ai-status '+t;aiStatus.textContent=m;};
 let aiBusy=false,aiPending=false,aiShips={};
 let editIdx=null;
@@ -243,14 +276,14 @@ document.addEventListener('input',()=>renderRecap());
 document.addEventListener('click',e=>{if(e.target.classList.contains('pill'))renderRecap();});
 function setEditUi(){btnAdd.textContent=editIdx===null?'➕ Ajouter au bilan du jour':'💾 Enregistrer la mission '+(editIdx+1);btnCancelEdit.style.display=editIdx===null?'none':'';}
 function resetForm(){FORM_IDS.forEach(id=>document.getElementById(id).value='0');document.querySelectorAll('.bub').forEach(b=>b.classList.remove('has-val'));aiShips={};aiPending=false;editIdx=null;aiPreview.style.display='none';aiStatus.className='ai-status';hideRecap();renderFormShips();setEditUi();}
-function editMission(i){const m=curD().missions[i];resetForm();editIdx=i;setPillByText('pMode',m.mode);setPillByText('pType',m.type);const map={mLiCost:'liCost',rMet:'met',rCri:'cri',rDeu:'deu',rXp:'xp',rArt:'art',rObj:'obj',rAm:'am',rLi:'liBon'};for(const id in map){const el=document.getElementById(id);el.value=fInt(m[map[id]]||0);const b=el.closest('.bub');if(b)b.classList.toggle('has-val',m[map[id]]>0);}aiShips={...(m.ships||{})};renderFormShips();setEditUi();mShipSel.closest('.box').scrollIntoView({behavior:'smooth'});}
+function editMission(i){const m=curD().missions[i];resetForm();editIdx=i;fillForm(m);setEditUi();mShipSel.closest('.box').scrollIntoView({behavior:'smooth'});}
 /* anciennes sauvegardes : les vaisseaux des missions ne restent plus dans la saisie manuelle */
 function migrate(){if(db.shipsV===2)return;Object.values(db.days||{}).forEach(d=>(d.missions||[]).forEach(m=>{for(const id in m.ships||{}){const v=d.ships&&d.ships[id];if(v)v.g=Math.max(0,v.g-(Number(m.ships[id])||0));}}));db.shipsV=2;save();}
 const missionShips=(d,id)=>(d.missions||[]).reduce((a,m)=>a+(Number(m.ships&&m.ships[id])||0),0);
 const shipNet=(d,id)=>{const v=(d.ships&&d.ships[id])||{g:0,p:0};return(v.g||0)-(v.p||0)+missionShips(d,id);};
 const setLiveStatus=(t,m)=>{liveStatus.className='ai-status '+t;liveStatus.textContent=m;};
 function openAiPicker(){aiFile.value='';aiFile.click();}
-function onAiFile(inp){const f=inp.files&&inp.files[0];inp.value='';if(f)processImageBlob(f);}
+function onAiFile(inp){const files=Array.from(inp.files||[]);inp.value='';startScan(files);}
 async function pasteFromClipboard(){
   pasteZone.style.display='none';
   try{if(navigator.clipboard&&navigator.clipboard.read){const items=await navigator.clipboard.read();for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t){processImageBlob(await it.getType(t));return;}}}}catch(e){}
@@ -262,37 +295,102 @@ function pasteFailed(){pasteZone.style.display='none';pasteZone.textContent='';s
 function pasteImage(blob){pasteZone.style.display='none';pasteZone.textContent='';pasteZone.blur();processImageBlob(blob);}
 async function onPasteZoneInput(){const img=pasteZone.querySelector('img');if(!img)return pasteFailed();try{pasteImage(await (await fetch(img.src)).blob());}catch(e){pasteFailed();}}
 document.addEventListener('paste',e=>{const cd=e.clipboardData;if(!cd)return;let f=[...(cd.files||[])].find(x=>x.type.startsWith('image/'));if(!f){const it=[...(cd.items||[])].find(x=>x.kind==='file'&&x.type.startsWith('image/'));f=it&&it.getAsFile();}if(f){e.preventDefault();pasteImage(f);}else if(e.target===pasteZone){const h=cd.getData('text/html')||'';if(!/<img/i.test(h)){e.preventDefault();pasteFailed();}}});
-function cropCenterHD(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const w0=img.width,h0=img.height,big=Math.max(w0,h0),sc=w0<1200&&big<=1600?2:Math.min(1,3200/big),cv=document.createElement('canvas');cv.width=Math.round(w0*sc);cv.height=Math.round(h0*sc);const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=sc<1;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,cv.width,cv.height);const u=cv.toDataURL('image/png');aiPreview.src=u;aiPreview.style.display='inline-block';res(u.split(',')[1]);};img.onerror=rej;img.src=ev.target.result;};r.onerror=rej;r.readAsDataURL(blob);});}
-async function processImageBlob(blob){
-  const apiKey=(localStorage.getItem(API_KEY_STORAGE)||'').trim();
+/* ---- scanner : image unique ou lot ---- */
+const GEMINI_PROMPT='Expert OGame Anomalies Orion. Renvoie UNIQUEMENT ce JSON : {"mode":"PvE","type":"Livraison","liCost":0,"met":0,"cri":0,"deu":0,"xp":0,"art":0,"obj":0,"am":0,"liBon":0,"ships":{"cl":0,"clo":0,"cr":0,"vb":0,"tr":0,"bo":0,"de":0,"fa":0,"ec":0,"pt":0,"gt":0,"vc":0,"re":0,"so":0}}. Règles : mode=PvE/PvP; type=Livraison/Combat; liCost=Coûts de récompense; met=rocher gris anguleux; cri=long cristal pointu à facettes, bleu très pâle, en diagonale; deu=boule ronde et lisse turquoise (jamais pointue); xp=carré bleu avec les lettres XP; art=polyèdre bleu vif lumineux; obj=caisse/booster; am=sphère rose; liBon=Lithium bonus; ships=vaisseaux gagnés. Convertis k,M,G en entiers. Des images de référence nommées précèdent la capture : identifie chaque ressource en comparant sa FORME à ces références (cristal = pointu, deutérium = rond). Ne compte jamais les références, lis uniquement la capture finale. Une ressource absente de la capture vaut 0.';
+let aiRun=0,aiCtl=null,batch=[],batchTotal=0;
+const sleep=(ms,signal)=>new Promise((res,rej)=>{if(signal.aborted)return rej(new DOMException('annulé','AbortError'));const t=setTimeout(res,ms);signal.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('annulé','AbortError'));},{once:true});});
+function cropCenterHD(blob){return new Promise((res,rej)=>{const fail=()=>rej(new Error('Image illisible par le navigateur'));const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{try{const w0=img.width,h0=img.height,big=Math.max(w0,h0),sc=w0<1200&&big<=1600?2:Math.min(1,3200/big),cv=document.createElement('canvas');cv.width=Math.round(w0*sc);cv.height=Math.round(h0*sc);const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=sc<1;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,cv.width,cv.height);const u=cv.toDataURL('image/png');cv.width=cv.height=0;img.src='';res(u);}catch(e){rej(e);}};img.onerror=fail;img.src=ev.target.result;};r.onerror=fail;r.readAsDataURL(blob);});}
+const HTTP_LBL={400:'Requête ou clé invalide',401:'Clé API non reconnue',403:'Clé API refusée',404:'Modèle introuvable',413:'Image trop lourde',429:'Quota API dépassé',500:'Erreur interne Gemini',502:'Passerelle indisponible',503:'Service Gemini surchargé',504:'Gemini trop lent'};
+async function askGemini(b64,apiKey,signal,onRetry){
+  const prompt=GEMINI_PROMPT;
+  const refs=[];[['met','met (Métal)'],['cri','cri (Cristal)'],['deu','deu (Deutérium)'],['xp','xp (XP FdV)'],['art','art (Artéfacts)']].forEach(([k,n])=>refs.push({text:'Référence '+n+' :'},{inline_data:{mime_type:'image/jpeg',data:BUILTIN_ICONS[k].split(',')[1]}}));
+  const url=['https:/','/generativelanguage','.googleapis','.com/v1beta/models/','gemini-3.5-flash-lite:generateContent?key='].join('')+encodeURIComponent(apiKey);
+  const body=JSON.stringify({contents:[{parts:[{text:prompt},...refs,{text:'CAPTURE À ANALYSER :'},{inline_data:{mime_type:'image/png',data:b64}}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json',maxOutputTokens:1024}});
+  for(let attempt=0;;attempt++){
+    const ctl=new AbortController(),stop=()=>ctl.abort();let late=false;
+    if(signal.aborted)throw new DOMException('annulé','AbortError');
+    signal.addEventListener('abort',stop,{once:true});
+    const timer=setTimeout(()=>{late=true;ctl.abort();},45000);
+    let err,temporary=false;
+    try{
+      const resp=await fetch(url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body});
+      if(resp.ok){
+        const j=await resp.json(),raw=j.candidates?.[0]?.content?.parts?.[0]?.text||'',m=raw.match(/\{[\s\S]*\}/);
+        if(!m)throw new Error('Réponse vide de Gemini'+(j.candidates?.[0]?.finishReason?' ('+j.candidates[0].finishReason+')':''));
+        return JSON.parse(m[0]);
+      }
+      const e=await resp.json().catch(()=>({}));
+      temporary=[429,500,502,503,504].includes(resp.status);
+      err=new Error('Erreur '+resp.status+' : '+(HTTP_LBL[resp.status]||'Refus de l\'API')+' — '+(e.error?.message||resp.statusText||'sans détail'));
+    }catch(e){
+      if(signal.aborted)throw e;
+      if(late){temporary=true;err=new Error('Délai de 45 s dépassé');}
+      else{temporary=e.name==='TypeError';err=new Error((e.name||'Erreur')+' : '+e.message);}
+    }finally{clearTimeout(timer);signal.removeEventListener('abort',stop);}
+    if(!temporary||attempt>=2)throw err;
+    onRetry(attempt+1,err);await sleep(2500,signal);
+  }
+}
+function missionFromData(data){const n=v=>Math.max(0,Math.round(Number(v)||0)),ships={};SHIPS.forEach(x=>{const q=n(data.ships&&data.ships[x.id]);if(q)ships[x.id]=q;});return{ships,mode:/pvp/i.test(data.mode)?'PvP':'PvE',type:/combat/i.test(data.type)?'Combat':'Livraison',liCost:n(data.liCost),met:n(data.met),cri:n(data.cri),deu:n(data.deu),xp:n(data.xp),art:n(data.art),obj:n(data.obj),am:n(data.am),liBon:n(data.liBon)};}
+const FORM_MAP={mLiCost:'liCost',rMet:'met',rCri:'cri',rDeu:'deu',rXp:'xp',rArt:'art',rObj:'obj',rAm:'am',rLi:'liBon'};
+function fillForm(m){setPillByText('pMode',m.mode);setPillByText('pType',m.type);for(const id in FORM_MAP){const el=document.getElementById(id);el.value=fInt(m[FORM_MAP[id]]||0);const b=el.closest('.bub');if(b)b.classList.toggle('has-val',m[FORM_MAP[id]]>0);}aiShips={...(m.ships||{})};renderFormShips();}
+function missionParts(m){const p=[];[['met','Métal'],['cri','Cristal'],['deu','Deutérium'],['xp','XP'],['art','Artefacts']].forEach(([k,n])=>{if(m[k])p.push(ic(k)+'+'+fInt(m[k])+' '+n);});if(m.obj)p.push('📦 +'+fInt(m.obj));if(m.am)p.push('⚛ +'+fInt(m.am));if(m.liBon)p.push('⚡ +'+fInt(m.liBon)+' Li');SHIPS.forEach(x=>{const q=Number(m.ships&&m.ships[x.id])||0;if(q)p.push(ic(x.id)+'+'+fInt(q)+' '+x.s);});return p.map(v=>'<span>'+v+'</span>').join('');}
+function showProgress(done,total){aiProg.style.display=total?'':'none';aiProg.firstElementChild.style.width=(total?Math.round(done/total*100):0)+'%';}
+function renderBatch(){
+  if(!batch.length){aiBatch.style.display='none';aiBatch.innerHTML='';return;}
+  const n=batch.filter(x=>x.m&&x.on).length;
+  aiBatch.style.display='';
+  aiBatch.innerHTML='<strong>📦 Lot analysé : '+batch.length+' / '+batchTotal+' image(s)</strong>'+batch.map((x,i)=>'<div class="m-item" style="margin:7px 0 0"><label class="chk" style="margin:0"><input type="checkbox" '+(x.on?'checked':'')+(x.m?'':' disabled')+' onchange="batch['+i+'].on=this.checked;renderBatch()"></label><div style="flex:1;min-width:0;overflow-wrap:anywhere"><div class="m-info"><strong>'+(i+1)+'. '+esc(x.name)+'</strong></div>'+(x.m?'<div class="m-sub">'+x.m.type+' ('+x.m.mode+') — Coût : '+fInt(x.m.liCost)+' Li</div><div class="m-info" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:3px">'+(missionParts(x.m)||'<span class="neg">⚠️ Aucun gain détecté</span>')+'</div>':'<div class="neg" style="font-size:.76rem">❌ '+esc(x.err)+'</div>')+'</div><button class="btn btn-sm btn-rd" onclick="batch.splice('+i+',1);batchTotal--;renderBatch()">✕</button></div>').join('')+'<button class="btn btn-gn" '+(aiBusy||!n?'disabled style="opacity:.5"':'')+' onclick="validateBatch()">✅ Valider tout le lot (+'+n+' mission'+(n>1?'s':'')+')</button>';
+}
+function validateBatch(){if(aiBusy)return;const list=batch.filter(x=>x.m&&x.on);if(!list.length)return;const d=curD();list.forEach(x=>d.missions.push(x.m));save();batch=[];renderBatch();showProgress(0,0);buildShips();renderMissions();renderAll();setAiStatus('ok','✅ '+list.length+' mission(s) ajoutée(s) au '+curDate.value.split('-').reverse().join('/')+'.');}
+async function startScan(files){
+  const apiKey=(store.getItem(API_KEY_STORAGE)||'').trim();
   if(!apiKey){aiCfgBox.style.display='block';return setAiStatus('err','🔑 Renseigne ta clé API Gemini ci-dessus.');}
-  if(aiBusy)return setAiStatus('load','⏳ Analyse déjà en cours : relance cette capture dès qu\'elle est terminée.');
+  if(!files.length)return;
   if(editIdx!==null)return setAiStatus('err','✎ Enregistre ou annule la modification avant de scanner.');
-  aiBusy=true;const unsaved=aiPending,ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
-  setAiStatus('load','⏳ Analyse HD des icônes officielles OGame...');
+  const dropped=batch.filter(x=>x.m).length?' — ⚠️ l\'ancien lot non validé a été remplacé':'';
+  /* tout nouvel envoi repart de zéro */
+  if(aiCtl)aiCtl.abort();
+  const run=++aiRun,ctl=aiCtl=new AbortController(),unsaved=aiPending,lot=files.length>1;
+  aiBusy=true;batch=[];batchTotal=lot?files.length:0;renderBatch();showProgress(0,0);
+  if(lot)resetForm();else hideRecap();
   try{
-    const b64=await cropCenterHD(blob);
-    const prompt='Expert OGame Anomalies Orion. Renvoie UNIQUEMENT ce JSON : {"mode":"PvE","type":"Livraison","liCost":0,"met":0,"cri":0,"deu":0,"xp":0,"art":0,"obj":0,"am":0,"liBon":0,"ships":{"cl":0,"clo":0,"cr":0,"vb":0,"tr":0,"bo":0,"de":0,"fa":0,"ec":0,"pt":0,"gt":0,"vc":0,"re":0,"so":0}}. Règles : mode=PvE/PvP; type=Livraison/Combat; liCost=Coûts de récompense; met=rocher gris anguleux; cri=long cristal pointu à facettes, bleu très pâle, en diagonale; deu=boule ronde et lisse turquoise (jamais pointue); xp=carré bleu avec les lettres XP; art=polyèdre bleu vif lumineux; obj=caisse/booster; am=sphère rose; liBon=Lithium bonus; ships=vaisseaux gagnés. Convertis k,M,G en entiers. Des images de référence nommées précèdent la capture : identifie chaque ressource en comparant sa FORME à ces références (cristal = pointu, deutérium = rond). Ne compte jamais les références, lis uniquement la capture finale. Une ressource absente de la capture vaut 0.';
-    const refs=[];[['met','met (Métal)'],['cri','cri (Cristal)'],['deu','deu (Deutérium)'],['xp','xp (XP FdV)'],['art','art (Artéfacts)']].forEach(([k,n])=>refs.push({text:'Référence '+n+' :'},{inline_data:{mime_type:'image/jpeg',data:BUILTIN_ICONS[k].split(',')[1]}}));
-    const url=['https:/','/generativelanguage','.googleapis','.com/v1beta/models/','gemini-3.5-flash-lite:generateContent?key='].join('')+encodeURIComponent(apiKey);
-    const resp=await fetch(url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt},...refs,{text:'CAPTURE À ANALYSER :'},{inline_data:{mime_type:'image/png',data:b64}}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json',maxOutputTokens:1024}})});
-    if(!resp.ok){const e=await resp.json().catch(()=>({}));throw new Error(e.error?.message||'HTTP '+resp.status);}
-    const j=await resp.json(),raw=j.candidates?.[0]?.content?.parts?.[0]?.text||'',m=raw.match(/\{[\s\S]*\}/);
-    if(!m)throw new Error('Réponse vide');
-    const data=JSON.parse(m[0]);
-    editIdx=null;setEditUi();
-    if(data.mode)setPillByText('pMode',data.mode);if(data.type)setPillByText('pType',data.type);
-    const setF=(id,v,bid)=>{const n=Math.round(Number(v)||0);document.getElementById(id).value=fInt(n);if(bid)document.getElementById(bid).classList.toggle('has-val',n>0);};
-    setF('mLiCost',data.liCost);setF('rMet',data.met,'b_met');setF('rCri',data.cri,'b_cri');setF('rDeu',data.deu,'b_deu');setF('rXp',data.xp,'b_xp');setF('rArt',data.art,'b_art');setF('rObj',data.obj,'b_obj');setF('rAm',data.am,'b_am');setF('rLi',data.liBon,'b_li');
-    aiShips={};SHIPS.forEach(x=>{const q=Math.round(Number(data.ships&&data.ships[x.id])||0);if(q>0)aiShips[x.id]=q;});
-    aiPending=true;
-    const found=[['met',data.met],['cri',data.cri],['deu',data.deu],['xp',data.xp],['art',data.art]].filter(x=>Number(x[1])>0).map(x=>ic(x[0])+'+'+fInt(Number(x[1])));
-    SHIPS.forEach(x=>{const q=Math.round(Number(data.ships&&data.ships[x.id])||0);if(q>0)found.push(ic(x.id)+'+'+fInt(q)+' '+x.s);});
-    setAiStatus('ok','✅ Scan réussi : '+(data.type||'Mission')+' ('+(data.mode||'PvE')+')'+(unsaved?' — ⚠️ le scan précédent n\'avait pas été ajouté au bilan':''));
-    if(found.length)aiStatus.insertAdjacentHTML('beforeend','<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:10px">'+found.map(f=>'<span>'+f+'</span>').join('')+'</div>');
-    renderFormShips();aiRecap.style.display='';renderRecap();
-  }catch(err){setAiStatus('err','❌ Erreur : '+(err.name==='AbortError'?'délai dépassé, réessaie.':err.message||'image illisible'));}
-  finally{clearTimeout(timer);aiBusy=false;}
+    for(let i=0;i<files.length;i++){
+      if(i)await sleep(1200,ctl.signal);
+      const label=lot?'image '+(i+1)+' / '+files.length:'capture';
+      setAiStatus('load','⏳ Analyse en cours : '+label+'...');if(lot)showProgress(i,files.length);
+      try{
+        const u=await cropCenterHD(files[i]);if(run!==aiRun)return;
+        aiPreview.src=u;aiPreview.style.display='inline-block';
+        const data=await askGemini(u.split(',')[1],apiKey,ctl.signal,(n,e)=>setAiStatus('load','⏳ '+label+' : '+e.message.split(' — ')[0]+' — nouvelle tentative '+n+' / 2...'));
+        if(run!==aiRun)return;
+        const m=missionFromData(data);
+        if(lot){batch.push({name:files[i].name||'Capture '+(i+1),m,on:!!missionParts(m)});}
+        else{
+          editIdx=null;setEditUi();fillForm(m);aiPending=true;
+          setAiStatus('ok','✅ Scan réussi : '+m.type+' ('+m.mode+')'+(unsaved?' — ⚠️ le scan précédent n\'avait pas été ajouté au bilan':'')+dropped);
+          const found=missionParts(m);if(found)aiStatus.insertAdjacentHTML('beforeend','<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:10px">'+found+'</div>');
+          aiRecap.style.display='';renderRecap();
+        }
+      }catch(err){
+        if(run!==aiRun||ctl.signal.aborted)return;
+        if(lot)batch.push({name:files[i].name||'Capture '+(i+1),err:err.message,on:false});
+        else setAiStatus('err','❌ '+err.message);
+      }
+      if(lot){showProgress(i+1,files.length);renderBatch();}
+    }
+    if(lot){const ko=batch.filter(x=>!x.m).length;setAiStatus(ko?'err':'ok',(ko?'⚠️ ':'✅ ')+'Lot terminé : '+(batch.length-ko)+' image(s) lue(s)'+(ko?', '+ko+' en erreur':'')+'. Vérifie puis valide.'+dropped);}
+  }catch(e){if(run===aiRun&&!ctl.signal.aborted)setAiStatus('err','❌ '+e.message);}
+  finally{if(run===aiRun){aiBusy=false;aiCtl=null;aiFile.value='';renderBatch();}}
+}
+const processImageBlob=blob=>startScan([blob]);
+function refreshScanner(){
+  aiRun++;if(aiCtl)aiCtl.abort();aiCtl=null;aiBusy=false;batch=[];batchTotal=0;aiFile.value='';
+  if(aiPending&&editIdx===null)resetForm();
+  aiPending=false;renderBatch();showProgress(0,0);hideRecap();
+  pasteZone.style.display='none';pasteZone.textContent='';
+  aiPreview.removeAttribute('src');aiPreview.style.display='none';
+  setAiStatus('ok','🔄 Scanner réinitialisé.');
 }
 function curD(){const k=curDate.value||today();if(!db.days[k])db.days[k]={missions:[],ships:{},scans:{cnt:0,unit:0}};if(!db.days[k].scans)db.days[k].scans={cnt:0,unit:0};if(!db.days[k].ships)db.days[k].ships={};return db.days[k];}
 const liUnitMsu=()=>liFuel.value==='food'?0:(pNum(liCostH.value)/(pNum(liProdH.value)||1))*(liFuel.value==='deut'?3:(liFuel.value==='cris'?1.5:1));
@@ -342,7 +440,46 @@ function renderTrk(){
   trkShips.innerHTML=SHIPS.map(s=>'<div class="ship-cell"><span>'+ic(s.id,20)+s.n+'</span><strong class="'+(agg.ships[s.id]>0?'pos':(agg.ships[s.id]<0?'neg':''))+'">'+(agg.ships[s.id]>0?'+':'')+agg.ships[s.id]+'</strong></div>').join('');
   const pctx=pieCv.getContext('2d');pctx.clearRect(0,0,260,190);const vals=[agg.met,agg.cri*1.5,agg.deu*3],cols=['#94a3b8','#38bdf8','#10b981'],lbls=['Métal','Cristal','Deut'],sum=vals.reduce((a,b)=>a+b,0);
   if(sum>0){let ang=-Math.PI/2;vals.forEach((v,i)=>{const sl=v/sum*Math.PI*2;pctx.beginPath();pctx.moveTo(68,95);pctx.arc(68,95,62,ang,ang+sl);pctx.closePath();pctx.fillStyle=cols[i];pctx.fill();ang+=sl;pctx.fillStyle=cols[i];pctx.fillRect(140,48+i*32,12,12);pctx.fillStyle='#e2e8f0';pctx.font='12px system-ui';const iw=cvIco(pctx,['met','cri','deu'][i],156,59+i*32,18);pctx.fillStyle='#e2e8f0';pctx.fillText(lbls[i]+' '+Math.round(v/sum*100)+'%',iw?159+iw:158,59+i*32);});}else{pctx.fillStyle='#64748b';pctx.font='12px system-ui';pctx.fillText('Aucune donnée',75,98);}
+  renderRecords(keys);
 }
+/* ---- records, rentabilité et graphiques ---- */
+const missionMsu=m=>(m.met||0)+(m.cri||0)*1.5+(m.deu||0)*3+SHIPS.reduce((a,s)=>a+(Number(m.ships&&m.ships[s.id])||0)*msuShip(s),0);
+const frD=k=>k.split('-').reverse().join('/');
+function dayRows(){return Object.keys(db.days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().map(k=>({k,st:statsForDay(k),d:db.days[k]})).filter(r=>r.st.cnt||r.st.scanLi||r.st.shipMsu);}
+function periodSum(rows){const o={gain:0,li:0,net:0,scans:0,mis:0,misLi:0,liv:0,livMsu:0,bestDay:null,best:null};rows.forEach(r=>{o.gain+=r.st.gainMsu+r.st.shipMsu;o.li+=r.st.liSpent;o.net+=r.st.netMsu;o.scans+=Number(r.d.scans&&r.d.scans.cnt)||0;if(!o.bestDay||r.st.netMsu>o.bestDay.st.netMsu)o.bestDay=r;(r.d.missions||[]).forEach(m=>{const v=missionMsu(m);o.mis++;o.misLi+=m.liCost||0;if(m.type==='Livraison'){o.liv++;o.livMsu+=v;}if(v>0&&(!o.best||v>o.best.v))o.best={v,m,k:r.k};});});return o;}
+/* vert : gains >= 3 fois le coût du Lithium ; orange : rentable ; rouge : à perte */
+const ratioCol=(gain,li)=>{if(!li)return'var(--mut)';const cost=li*liUnitMsu();return gain<cost?'var(--rd)':(gain>=3*cost?'var(--gn)':'var(--gd)');};
+const ratioTxt=o=>o.li?'<span style="color:'+ratioCol(o.gain,o.li)+'">● '+fShort(o.gain/o.li*1e6)+' MSU</span>':'—';
+const card=(t,v,s)=>'<div class="badge"><div class="m-sub">'+t+'</div><div style="font-weight:800;font-size:1rem;margin:3px 0">'+v+'</div><div class="m-sub">'+(s||'')+'</div></div>';
+const avg=(a,b)=>b?fShort(a/b):'—';
+function chartSvg(el,pts,type){
+  if(!pts.some(p=>p.v!==null)){el.innerHTML='<p class="m-sub" style="padding:24px 0;text-align:center">Aucune donnée sur la période</p>';return;}
+  const W=Math.max(260,el.clientWidth||600),H=190,L=52,R=8,T=16,B=22,vals=pts.filter(p=>p.v!==null).map(p=>p.v),max=Math.max(0,...vals),min=Math.min(0,...vals),span=max-min||1,iw=W-L-R,step=iw/pts.length,X=i=>L+step*(i+.5),Y=v=>T+(max-v)/span*(H-T-B),every=Math.max(1,Math.ceil(pts.length/(iw/38)));
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" style="display:block;background:#070b14;border-radius:10px;border:1px solid var(--bd);touch-action:pan-y">';
+  const txt=(x,y,t,c,a)=>'<text x="'+x+'" y="'+y+'" fill="'+(c||'#94a3b8')+'" font-size="10" text-anchor="'+(a||'middle')+'">'+t+'</text>';
+  [max,0,min].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#233152"/>'+txt(L-4,Y(v)+3,fShort(v),null,'end');});
+  pts.forEach((p,i)=>{if(i%every===0)s+=txt(X(i),H-7,p.k.slice(8)+'/'+p.k.slice(5,7));});
+  if(type==='bar')pts.forEach((p,i)=>{if(!p.v)return;const h=Math.max(2,Math.abs(Y(p.v)-Y(0))),bw=Math.max(2,Math.min(34,step*.7));s+='<rect x="'+(X(i)-bw/2)+'" y="'+(p.v>0?Y(0)-h:Y(0))+'" width="'+bw+'" height="'+h+'" rx="2" fill="'+(p.v===max?'#fbbf24':(p.v>0?'#10b981':'#ef4444'))+'"/>';if(p.v===max)s+=txt(Math.min(W-34,Math.max(L+20,X(i))),Y(p.v)-4,'★ '+fShort(p.v),'#fbbf24');});
+  else{const line=pts.map((p,i)=>p.v===null?'':X(i)+','+Y(p.v)).filter(Boolean),mean=vals.reduce((a,b)=>a+b,0)/vals.length;s+='<polyline points="'+line.join(' ')+'" fill="none" stroke="#00e5ff" stroke-width="2"/>';pts.forEach((p,i)=>{if(p.v!==null)s+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="4" fill="'+p.c+'"/>';});s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mean)+'" y2="'+Y(mean)+'" stroke="#fbbf24" stroke-dasharray="5 4"/>'+txt(W-R-2,Y(mean)-4,'moyenne des jours '+fShort(mean),'#fbbf24','end');}
+  pts.forEach((p,i)=>{s+='<rect x="'+(L+step*i)+'" y="0" width="'+step+'" height="'+H+'" fill="transparent" data-tip="'+p.tip+'"><title>'+p.tip+'</title></rect>';});
+  el.innerHTML=s+'</svg><div class="m-sub chart-tip" style="text-align:center;min-height:18px">Touche ou survole un jour pour voir sa valeur</div>';
+}
+['pointerover','click'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.dataset&&e.target.dataset.tip;if(!t)return;const o=e.target.closest('svg').parentNode.querySelector('.chart-tip');if(o)o.textContent=t;}));
+function renderRecords(keys){
+  const all=dayRows(),sel=new Set(keys),per=all.filter(r=>sel.has(r.k)),G=periodSum(all),P=periodSum(per);
+  const m=G.best,pm=P.best,bd=G.bestDay;
+  recCards.innerHTML=
+    card('🏆 Record journée',bd?fShort(bd.st.netMsu)+' MSU':'—',bd?frD(bd.k)+(P.bestDay?'<br>Période : '+fShort(P.bestDay.st.netMsu)+' ('+frD(P.bestDay.k)+')':''):'')+
+    card('🎯 Record mission unique',m?fShort(m.v)+' MSU':'—',m?frD(m.k)+' • '+esc(m.m.type)+' ('+esc(m.m.mode)+')<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">'+missionParts(m.m)+'</div>'+(pm?'<div style="margin-top:4px">Période : '+fShort(pm.v)+' ('+frD(pm.k)+')</div>':''):'')+
+    card('🔍 Moyenne par scan (MSU net)',avg(P.net,P.scans),'Global : '+avg(G.net,G.scans)+' • '+fInt(P.scans)+' scan(s) sur la période')+
+    card('📦 Moyenne par livraison',avg(P.livMsu,P.liv),'Global : '+avg(G.livMsu,G.liv)+' • '+P.liv+' livraison(s) sur la période')+
+    card('⚡ MSU pour 1M Lithium',ratioTxt(P),'Global : '+ratioTxt(G))+
+    card('⚡ Coût Lithium moyen / mission',P.mis?fShort(P.misLi/P.mis)+' Li':'—','Global : '+(G.mis?fShort(G.misLi/G.mis)+' Li':'—'));
+  const days=[];if(per.length){const map={};per.forEach(r=>map[r.k]=r);for(let t=Date.parse(per[0].k),end=Date.parse(per[per.length-1].k);t<=end&&days.length<1100;t+=864e5){const k=new Date(t).toISOString().slice(0,10);days.push({k,r:map[k]});}}
+  chartSvg(chGain,days.map(x=>{const v=x.r?x.r.st.netMsu:0;return{k:x.k,v,tip:frD(x.k)+' : '+fInt(v)+' MSU'};}),'bar');
+  chartSvg(chRatio,days.map(x=>{const st=x.r&&x.r.st,g=st?st.gainMsu+st.shipMsu:0,v=st&&st.liSpent?g/st.liSpent*1e6:null;return{k:x.k,v,c:v===null?'':ratioCol(g,st.liSpent),tip:frD(x.k)+' : '+(v===null?'aucun Lithium dépensé':fInt(v)+' MSU / 1M Li')};}),'line');
+}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(renderTrk,200);});
 const expJson=()=>{const a=document.createElement('a');a.download='Sauvegarde_Orion_'+today()+'.json';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db));a.click();};
 const impJson=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.days){db=d;save();migrate();resetForm();loadCfg();loadDay();alert('Sauvegarde restaurée !');}}catch(err){alert('Fichier invalide.');}};r.readAsText(f);};
 function getMyTotal(){let tot={n:pName.value||'Membre',m:0,msu:0,art:0,pvp:0};Object.keys(db.days).forEach(k=>{const s=statsForDay(k);tot.m+=s.cnt;tot.msu+=s.netMsu;tot.art+=s.art;(db.days[k].missions||[]).forEach(x=>{if(x.mode==='PvP')tot.pvp++;});});return tot;}
@@ -355,12 +492,32 @@ function renderAllyBoard(list,tid){
   list.forEach((x,i)=>{h+='<tr><td>'+(i+1)+'</td><td><strong>'+x.n+'</strong></td><td class="num">'+fInt(x.m)+'</td><td class="num '+(x.msu>=0?'pos':'neg')+'">'+fShort(x.msu)+'</td><td class="num">'+fInt(x.art)+'</td><td class="num">'+fInt(x.pvp)+'</td></tr>';});
   el.innerHTML=h+'</tbody></table>';
 }
-async function syncLiveAlly(){setLiveStatus('load','⏳ Envoi sur le serveur [BFTP]...');try{const tot=getMyTotal();await fetch(ALLY_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(tot)});setLiveStatus('ok','✅ Score de '+tot.n+' synchronisé ! Actualisation...');setTimeout(loadLiveAlly,1200);}catch(e){setLiveStatus('err','❌ Erreur : '+e.message);}}
+async function syncLiveAlly(){const code=allyCode.value.trim();if(!code){setLiveStatus('err','❌ Entre ton code membre secret.');return;}setLiveStatus('load','⏳ Envoi sur le serveur [BFTP]...');try{const resp=await fetch(ALLY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...getMyTotal(),code})}),r=await resp.json();if(!r.ok){setLiveStatus('err','❌ Score refusé : '+(r.erreur||'script Google pas encore à jour'));return;}if(!r.n){setLiveStatus('err','⚠️ Envoyé, mais le script Google n\'est pas encore à jour.');return;}setLiveStatus('ok','✅ Score de '+r.n+' synchronisé ! Actualisation...');setTimeout(loadLiveAlly,1200);}catch(e){setLiveStatus('err','❌ Envoi non confirmé : '+e.message);}}
 async function loadLiveAlly(){setLiveStatus('load','⏳ Chargement des records [BFTP]...');try{const resp=await fetch(ALLY_URL),list=await resp.json();renderAllyBoard(list,'liveOut');setLiveStatus('ok','✅ Classement [BFTP] à jour ('+list.length+' membre'+(list.length>1?'s':'')+').');}catch(e){setLiveStatus('err','❌ Erreur lecture : '+e.message);}}
+let admToken='',admData=null,admBusy=false;
+const admSay=(t,m)=>{admStatus.className='ai-status '+t;admStatus.textContent=m;admStatus.style.display='';};
+async function admCall(body){if(admBusy)return null;admBusy=true;admSay('load','⏳ Patiente...');try{const resp=await fetch(ALLY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}),r=await resp.json();if(!r.ok){if(r.expire)admShow(false);admSay('err','❌ '+(r.erreur||'Refusé'));return null;}if(!r.jeton&&body.action!=='logout'&&!r.membres){admSay('err','❌ Le script Google n\'est pas à jour.');return null;}admSay('ok','✅ Fait');return r;}catch(e){admSay('err','❌ Pas de réponse du serveur : '+e.message);return null;}finally{admBusy=false;}}
+function admShow(on){admLogin.hidden=on;admPanel.hidden=!on;if(!on){admToken='';admData=null;admPanel.innerHTML='';}}
+async function admConnect(action){const r=await admCall({action,email:admMail.value,mdp:admPass.value,activation:admAct.value});if(!r)return;admToken=r.jeton;admPass.value=admAct.value='';admShow(true);admDo('liste');}
+async function admDo(action,extra){const r=await admCall({action,jeton:admToken,...extra});if(!r)return;if(action==='logout'){admShow(false);return;}admData=r;admRender();}
+function admRender(){const d=admData,btn=(t,f,c)=>'<button class="btn btn-sm '+(c||'btn-gd')+'" onclick="'+f+'">'+t+'</button> ';
+  const num=(id,v,l)=>'<label style="font-size:.7rem;color:var(--mut)">'+l+'<input type="number" id="'+id+'" value="'+Number(v)+'"></label>';
+  let h='<div style="margin-bottom:8px">'+btn('🔄 Actualiser',"admDo('liste')")+btn('Se déconnecter',"admDo('logout')")+'</div><input type="text" id="admNew" maxlength="30" placeholder="Pseudo du nouveau membre" style="margin-bottom:6px">'+btn('➕ Ajouter le membre',"admDo('ajouter',{pseudo:admNew.value})",'btn-gn');
+  d.membres.forEach((x,i)=>{const s=x.score;h+='<div style="border-top:1px solid rgba(255,255,255,.12);padding:8px 0;margin-top:8px"><strong>'+esc(x.n)+'</strong> — '+(x.code?'<code>'+esc(x.code)+'</code>':'aucun code')+'<div style="margin-top:6px">'+(x.code?btn('📋 Copier le code','admCopy('+i+')')+btn('🔁 Nouveau code',"admAsk("+i+",'code','Remplacer le code de')"):btn('➕ Donner un code','admAdd('+i+')'))+btn('🗑️ Retirer',"admAsk("+i+",'retirer','Supprimer le membre et le score de')")+'</div>';
+    if(s)h+='<details><summary style="cursor:pointer;font-size:.76rem;margin-top:6px">Score : '+fInt(s.m)+' missions, '+fShort(s.msu)+' MSU — corriger</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+num('a_m'+i,s.m,'Missions')+num('a_s'+i,s.msu,'MSU net')+num('a_a'+i,s.art,'Artefacts')+num('a_p'+i,s.pvp,'PvP')+'</div>'+btn('💾 Enregistrer','admScore('+i+')','btn-gn')+btn('Effacer le score',"admAsk("+i+",'effacer','Effacer le score de')")+'</details>';
+    h+='</div>';});
+  const l=d.limites;h+='<details style="margin-top:8px"><summary style="cursor:pointer">⚙️ Limites anti-triche</summary>'+num('admLm',l.msu,'MSU max par mission')+num('admLa',l.art,'Artefacts max par mission')+num('admLj',l.jour,'Missions max par jour')+btn('💾 Enregistrer les limites',"admDo('limites',{msu:+admLm.value,art:+admLa.value,jour:+admLj.value})",'btn-gn')+'</details>';
+  h+='<details style="margin-top:8px"><summary style="cursor:pointer">📜 Historique (30 derniers)</summary>'+(d.histo.map(x=>'<div style="font-size:.74rem;padding:4px 0;color:'+(x.res==='OK'?'inherit':'var(--gd)')+'">'+esc(x.date)+' • <strong>'+esc(x.n)+'</strong> • '+fInt(Number(x.m)||0)+' missions, '+fShort(Number(x.msu)||0)+' MSU, '+fInt(Number(x.art)||0)+' art. • '+esc(x.res)+'</div>').join('')||'<div style="font-size:.74rem">Vide</div>')+'</details>';
+  admPanel.innerHTML=h;}
+const admAdd=i=>admDo('ajouter',{pseudo:admData.membres[i].n});
+const admAsk=(i,action,q)=>{const n=admData.membres[i].n;if(confirm(q+' '+n+' ?'))admDo(action,{pseudo:n});};
+const admScore=i=>{const v=k=>{const t=document.getElementById(k+i).value;return t===''?null:Number(t);};admDo('score',{pseudo:admData.membres[i].n,m:v('a_m'),msu:v('a_s'),art:v('a_a'),pvp:v('a_p')});};
+const admCopy=i=>navigator.clipboard.writeText(admData.membres[i].code).then(()=>admSay('ok','✅ Code copié'),()=>admSay('err','Copie impossible, recopie-le à la main.'));
 const copyCode=()=>{navigator.clipboard.writeText('[ORION-BFTP:'+btoa(unescape(encodeURIComponent(JSON.stringify(getMyTotal()))))+']');copyMsg.textContent='✅ Code copié !';};
 function calcAlliance(){const lines=allyIn.value.split(/\n+/),list=[];lines.forEach(l=>{const mt=l.match(/\[ORION-BFTP?:([^\]]+)\]/);if(mt){try{list.push(JSON.parse(decodeURIComponent(escape(atob(mt[1])))));}catch(e){}}});if(!list.length){allyOut.innerHTML='<p style="color:var(--rd);font-size:.8rem;margin-top:8px">Aucun code valide.</p>';return;}renderAllyBoard(list,'allyOut');}
 const goTab=idx=>{document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));document.querySelectorAll('.sec').forEach((s,i)=>s.classList.toggle('active',i===idx));renderAll();if(idx===4)loadLiveAlly();};
 const renderAll=()=>{drawBilan();renderTrk();};
+allyCode.value=store.getItem('orion_member_code')||'';
 document.querySelectorAll('img[data-ico]').forEach(i=>i.src=BUILTIN_ICONS[i.dataset.ico]);
 migrate();renderFormShips();loadCfg();loadDay();
 icoReady.then(renderAll);

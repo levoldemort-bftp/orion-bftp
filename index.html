@@ -70,6 +70,18 @@ header{background:rgba(15,23,42,.82)}.tab{background:rgba(17,25,44,.88)}.box{bac
 @media (max-width:520px){.tab{min-width:0;font-size:.72rem;padding:10px 3px}}
 .ai-refresh{min-height:46px}.ai-prog{height:8px;margin-top:6px;background:var(--card2);border-radius:5px;overflow:hidden}.ai-prog div{height:100%;width:0;background:var(--cy);transition:width .3s}
 .rec-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rec-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px;margin-top:10px}.rec-charts>div{min-width:0}.rec-charts h3{font-size:.8rem;color:var(--gd);margin-bottom:6px}
+.lb-save{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.lb-tabs{display:flex;gap:6px;margin:12px 0}.lb-tabs button{flex:1;padding:9px 4px;border-radius:999px;border:1px solid rgba(34,211,238,.35);background:rgba(10,20,45,.7);color:var(--mut);font-weight:800;font-size:.78rem;cursor:pointer}
+.lb-tabs button.on{background:linear-gradient(90deg,#0ea5e9,#22d3ee);color:#04101f;border-color:transparent;box-shadow:0 0 14px rgba(34,211,238,.45)}
+.lb-week{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lb-week select{flex:1;text-align:center}
+.lb-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:14px 0}
+.lb-p{text-align:center;border-radius:16px 16px 6px 6px;padding:12px 6px;background:linear-gradient(180deg,rgba(148,163,184,.3),rgba(10,20,45,.85));border:1px solid rgba(203,213,225,.5);min-width:0;overflow-wrap:anywhere}
+.lb-p.r1{padding:24px 6px;background:linear-gradient(180deg,rgba(251,191,36,.45),rgba(10,20,45,.85));border-color:#fbbf24;box-shadow:0 0 26px rgba(251,191,36,.45)}
+.lb-p.r3{padding:8px 6px;background:linear-gradient(180deg,rgba(205,127,50,.4),rgba(10,20,45,.85));border-color:#cd7f32}
+.lb-med{font-size:1.9rem}.lb-p.r1 .lb-med{font-size:2.6rem}.lb-nm{font-weight:800;margin:4px 0}
+.lb-row{position:relative;overflow:hidden;display:flex;gap:10px;align-items:center;padding:10px 12px;margin-top:6px;border-radius:12px;background:rgba(10,20,45,.75);border:1px solid rgba(34,211,238,.18)}
+.lb-row.me{border-color:#22d3ee;box-shadow:0 0 12px rgba(34,211,238,.4)}.lb-bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#0ea5e9,#22d3ee,#fbbf24)}
+.lb-rank{width:28px;font-weight:900;color:var(--gd);text-align:center}.lb-who{flex:1;min-width:0;overflow-wrap:anywhere}.lb-who small{display:block;color:var(--mut);font-size:.72rem}.lb-score{font-weight:900;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -206,6 +218,8 @@ header{background:rgba(15,23,42,.82)}.tab{background:rgba(17,25,44,.88)}.box{bac
     <input type="password" id="allyCode" placeholder="🔑 Mon code membre secret" autocomplete="off" style="margin:8px 0" oninput="store.setItem('orion_member_code',this.value.trim())">
     <button class="btn btn-gn" onclick="syncLiveAlly()">🚀 Envoyer / Mettre à jour mon score [BFTP]</button>
     <div class="ai-status" id="liveStatus"></div>
+    <div class="lb-save"><button class="btn btn-sm btn-gd" onclick="backup(true)">☁️ Sauvegarder mes données</button> <button class="btn btn-sm btn-gd" onclick="restoreBackup()">⬇️ Restaurer</button></div>
+    <div class="ai-status" id="bkStatus"></div>
     <div id="liveOut" style="margin-top:10px"></div>
   </div>
   <div class="box">
@@ -246,7 +260,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SHIPS=[{id:'cl',n:'Ch. léger',s:'Ch. léger',m:3000,c:1000,d:0},{id:'clo',n:'Ch. lourd',s:'Ch. lourd',m:6000,c:4000,d:0},{id:'cr',n:'Croiseur',s:'Croiseur',m:20000,c:7000,d:2000},{id:'vb',n:'V. bataille',s:'V. bataille',m:45000,c:15000,d:0},{id:'tr',n:'Traqueur',s:'Traqueur',m:30000,c:40000,d:15000},{id:'bo',n:'Bombardier',s:'Bombardier',m:50000,c:25000,d:15000},{id:'de',n:'Destructeur',s:'Destructeur',m:60000,c:50000,d:15000},{id:'fa',n:'Faucheur',s:'Faucheur',m:85000,c:55000,d:20000},{id:'ec',n:'Éclaireur',s:'Éclaireur',m:8000,c:15000,d:8000},{id:'pt',n:'Petit transp.',s:'Petit transp.',m:2000,c:2000,d:0},{id:'gt',n:'Grand transp.',s:'Grand transp.',m:6000,c:6000,d:0},{id:'vc',n:'V. colo',s:'V. colo',m:10000,c:20000,d:10000},{id:'re',n:'Recycleur',s:'Recycleur',m:10000,c:6000,d:2000},{id:'so',n:'Sonde',s:'Sonde',m:0,c:1000,d:0}];
 const store=(()=>{try{localStorage.getItem('x');return localStorage;}catch(e){const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v);}};}})();
 const KEY='orion_bftp_v1',API_KEY_STORAGE='orion_gemini_key';
-const ALLY_URL='https://script.google.com/macros/s/AKfycbw2T0jdXiuJs2tN_wp62OBrPXg114hwIFe_K4zm2-Mzh6LJ0hn2x1BTh617B_iPqZ8n/exec';
+const ALLY_URL=['https:/','/script.google','.com/macros/s/','AKfycbyNqZ-HK8K4HleqSYQXLwCnQS6YrTz0lex-oi9pkgEpEiKHL_FRp7GxhY6QwGnRgMh09w','/exec'].join('');
 let db=JSON.parse(store.getItem(KEY)||'null')||{cfg:{},days:{}},trkMode='J',trkMonth=new Date();
 const msuShip=s=>s.m+s.c*1.5+s.d*3;
 function pNum(v){if(typeof v==='number')return v;let s=String(v||'0').trim().toLowerCase().replace(/\s/g,''),m=1;if(s.endsWith('g')){m=1e9;s=s.slice(0,-1);}else if(s.endsWith('m')){m=1e6;s=s.slice(0,-1);}else if(s.endsWith('k')){m=1e3;s=s.slice(0,-1);}s=m>1?s.replace(',','.'):s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*m)||0;}
@@ -258,7 +272,7 @@ const fmtBub=(el,b)=>{fmtIn(el);document.getElementById(b).classList.toggle('has
 const setPill=(g,el)=>{document.querySelectorAll('#'+g+' .pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');};
 const setPillByText=(g,t)=>{document.querySelectorAll('#'+g+' .pill').forEach(p=>{if(p.textContent.trim().toLowerCase()===t.trim().toLowerCase())setPill(g,p);});};
 const getPill=g=>{const a=document.querySelector('#'+g+' .pill.active');return a?a.textContent:'';};
-const save=()=>store.setItem(KEY,JSON.stringify(db));
+const save=()=>{store.setItem(KEY,JSON.stringify(db));planBackup();};
 function saveCfg(){db.cfg={pName:pName.value,pUni:pUni.value,pClass:pClass.value,mMet:mMet.value,mCri:mCri.value,mDeu:mDeu.value,liFuel:liFuel.value,liCostH:liCostH.value,liProdH:liProdH.value,bRes:bRes.value,bShip:bShip.value,chkLi2:chkLi2.checked,chkOrd:chkOrd.checked};save();updEss();renderAll();}
 function loadCfg(){const c=db.cfg||{};['pName','pUni','pClass','mMet','mCri','mDeu','liFuel','liCostH','liProdH','bRes','bShip'].forEach(k=>{if(c[k]!==undefined)document.getElementById(k).value=c[k];});if(c.chkLi2!==undefined)chkLi2.checked=c.chkLi2;if(c.chkOrd!==undefined)chkOrd.checked=c.chkOrd;if(!curDate.value)curDate.value=today();const sk=store.getItem(API_KEY_STORAGE)||'';geminiKey.value=sk;if(!sk)aiCfgBox.style.display='block';}
 const toggleAiCfg=()=>aiCfgBox.style.display=aiCfgBox.style.display==='block'?'none':'block';
@@ -483,17 +497,49 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(renderTr
 const expJson=()=>{const a=document.createElement('a');a.download='Sauvegarde_Orion_'+today()+'.json';a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db));a.click();};
 const impJson=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.days){db=d;save();migrate();resetForm();loadCfg();loadDay();alert('Sauvegarde restaurée !');}}catch(err){alert('Fichier invalide.');}};r.readAsText(f);};
 function getMyTotal(){let tot={n:pName.value||'Membre',m:0,msu:0,art:0,pvp:0};Object.keys(db.days).forEach(k=>{const s=statsForDay(k);tot.m+=s.cnt;tot.msu+=s.netMsu;tot.art+=s.art;(db.days[k].missions||[]).forEach(x=>{if(x.mode==='PvP')tot.pvp++;});});return tot;}
-function renderAllyBoard(list,tid){
-  const el=document.getElementById(tid);if(!list||!list.length){el.innerHTML='<p style="color:var(--mut);font-size:.8rem;margin-top:8px">Aucun score enregistré.</p>';return;}
-  list=list.filter(x=>x&&typeof x==='object').map(x=>({n:esc(x.n||'Membre'),m:Number(x.m)||0,msu:Number(x.msu)||0,art:Number(x.art)||0,pvp:Number(x.pvp)||0}));if(!list.length){el.innerHTML='';return;}
-  list.sort((a,b)=>b.msu-a.msu);const tA=[...list].sort((a,b)=>b.art-a.art)[0],tP=[...list].sort((a,b)=>b.pvp-a.pvp)[0],tM=[...list].sort((a,b)=>b.m-a.m)[0];
-  let h='<div class="pod">';[1,0,2].forEach(idx=>{if(!list[idx])return;const med=idx===0?'🥇 1er':(idx===1?'🥈 2e':'🥉 3e');h+='<div class="pod-c pod-'+(idx+1)+'"><div style="font-weight:800;color:var(--gd)">'+med+'</div><div style="font-weight:800;margin:4px 0">'+list[idx].n+'</div><div class="pos">'+fShort(list[idx].msu)+' MSU</div></div>';});
-  h+='</div><div class="badges"><div class="badge">'+ic('art')+'<strong>Artefacts :</strong> '+tA.n+' ('+fInt(tA.art)+')</div><div class="badge">🚀 <strong>Pilote PvP :</strong> '+tP.n+' ('+tP.pvp+')</div><div class="badge">🔥 <strong>Explorateur :</strong> '+tM.n+' ('+tM.m+')</div></div><table style="margin-top:10px"><thead><tr><th>#</th><th>Membre</th><th class="num">Missions</th><th class="num">MSU Net</th><th class="num">'+ic('art')+'Artefacts</th><th class="num">PvP</th></tr></thead><tbody>';
-  list.forEach((x,i)=>{h+='<tr><td>'+(i+1)+'</td><td><strong>'+x.n+'</strong></td><td class="num">'+fInt(x.m)+'</td><td class="num '+(x.msu>=0?'pos':'neg')+'">'+fShort(x.msu)+'</td><td class="num">'+fInt(x.art)+'</td><td class="num">'+fInt(x.pvp)+'</td></tr>';});
-  el.innerHTML=h+'</tbody></table>';
+const cleanRows=l=>(Array.isArray(l)?l:[]).filter(x=>x&&typeof x==='object').map(x=>({s:String(x.s||''),n:String(x.n||'Membre'),m:Number(x.m)||0,msu:Number(x.msu)||0,art:Number(x.art)||0,pvp:Number(x.pvp)||0}));
+function boardHtml(list){
+  if(!list.length)return '<p style="color:var(--mut);font-size:.8rem;margin-top:8px">Aucun score pour le moment.</p>';
+  list=[...list].sort((a,b)=>b.msu-a.msu);const me=(pName.value||'').trim().toLowerCase(),max=Math.max(list[0].msu,1),top=k=>[...list].sort((a,b)=>b[k]-a[k])[0];
+  const tA=top('art'),tP=top('pvp'),tM=top('m');let h='<div class="lb-pod">';
+  [1,0,2].forEach(i=>{const x=list[i];h+=x?'<div class="lb-p r'+(i+1)+'"><div class="lb-med">'+['🥇','🥈','🥉'][i]+'</div><div class="lb-nm">'+esc(x.n)+'</div><div class="pos">'+fShort(x.msu)+' MSU</div></div>':'<div></div>';});
+  h+='</div><div class="badges"><div class="badge">'+ic('art')+'<strong>Artefacts :</strong> '+esc(tA.n)+' ('+fInt(tA.art)+')</div><div class="badge">🚀 <strong>Pilote PvP :</strong> '+esc(tP.n)+' ('+fInt(tP.pvp)+')</div><div class="badge">🔥 <strong>Explorateur :</strong> '+esc(tM.n)+' ('+fInt(tM.m)+')</div></div>';
+  list.forEach((x,i)=>{h+='<div class="lb-row'+(x.n.toLowerCase()===me?' me':'')+'"><div class="lb-rank">'+(i+1)+'</div><div class="lb-who"><strong>'+esc(x.n)+'</strong><small>'+fInt(x.m)+' missions • '+fInt(x.art)+' art. • '+fInt(x.pvp)+' PvP</small></div><div class="lb-score '+(x.msu>=0?'pos':'neg')+'">'+fShort(x.msu)+' MSU</div><div class="lb-bar" style="width:'+Math.max(0,x.msu/max*100)+'%"></div></div>';});
+  return h;
 }
-async function syncLiveAlly(){const code=allyCode.value.trim();if(!code){setLiveStatus('err','❌ Entre ton code membre secret.');return;}setLiveStatus('load','⏳ Envoi sur le serveur [BFTP]...');try{const resp=await fetch(ALLY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...getMyTotal(),code})}),r=await resp.json();if(!r.ok){setLiveStatus('err','❌ Score refusé : '+(r.erreur||'script Google pas encore à jour'));return;}if(!r.n){setLiveStatus('err','⚠️ Envoyé, mais le script Google n\'est pas encore à jour.');return;}setLiveStatus('ok','✅ Score de '+r.n+' synchronisé ! Actualisation...');setTimeout(loadLiveAlly,1200);}catch(e){setLiveStatus('err','❌ Envoi non confirmé : '+e.message);}}
-async function loadLiveAlly(){setLiveStatus('load','⏳ Chargement des records [BFTP]...');try{const resp=await fetch(ALLY_URL),list=await resp.json();renderAllyBoard(list,'liveOut');setLiveStatus('ok','✅ Classement [BFTP] à jour ('+list.length+' membre'+(list.length>1?'s':'')+').');}catch(e){setLiveStatus('err','❌ Erreur lecture : '+e.message);}}
+function renderAllyBoard(list,tid){document.getElementById(tid).innerHTML=boardHtml(cleanRows(list));}
+const isoWeek=k=>{const[y,m,j]=k.split('-').map(Number),d=new Date(Date.UTC(y,m-1,j));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return d.getUTCFullYear()+'-W'+String(Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)).padStart(2,'0');};
+const weekLabel=s=>{const[y,w]=s.split('-W').map(Number),d=new Date(Date.UTC(y,0,4));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()||7)-1)+(w-1)*7);const f=x=>x.getUTCDate()+'/'+(x.getUTCMonth()+1);return 'Semaine '+w+' ('+f(d)+' au '+f(new Date(+d+6*864e5))+')';};
+function getMyWeeks(){const w={};Object.keys(db.days).forEach(k=>{const s=isoWeek(k),st=statsForDay(k),t=w[s]||(w[s]={s,m:0,msu:0,art:0,pvp:0});t.m+=st.cnt;t.msu+=st.netMsu;t.art+=st.art;(db.days[k].missions||[]).forEach(x=>{if(x.mode==='PvP')t.pvp++;});});return Object.values(w).sort((a,b)=>b.s.localeCompare(a.s)).slice(0,3);}
+let lbTab='week',lbAll=[],lbWeeks=[],lbNow='',lbSel='';
+function drawBoard(){
+  const keys=[...new Set([lbNow,...lbWeeks.map(x=>x.s)])].filter(Boolean).sort().reverse();if(!keys.includes(lbSel))lbSel=keys[0]||'';
+  let h='<div class="lb-tabs">'+[['week','📅 Semaine'],['all','🌌 Tout temps'],['hall','🏛️ Palmarès']].map(([k,t])=>'<button class="'+(lbTab===k?'on':'')+'" onclick="lbTab=\''+k+'\';drawBoard()">'+t+'</button>').join('')+'</div>';
+  if(lbTab==='all')h+=boardHtml(lbAll);
+  else if(!lbNow)h+='<p style="font-size:.8rem;color:var(--mut)">Le script Google n\'est pas encore à jour.</p>';
+  else if(lbTab==='week')h+='<div class="lb-week"><select onchange="lbSel=this.value;drawBoard()">'+keys.map(k=>'<option value="'+esc(k)+'"'+(k===lbSel?' selected':'')+'>'+esc(weekLabel(k))+(k===lbNow?' • en cours':'')+'</option>').join('')+'</select></div>'+boardHtml(lbWeeks.filter(x=>x.s===lbSel));
+  else{const past=keys.filter(k=>k!==lbNow&&lbWeeks.some(x=>x.s===k)),best=[...lbWeeks].sort((a,b)=>b.msu-a.msu)[0];
+    if(best)h+='<div class="badge">⭐ <strong>Record sur une semaine :</strong> '+esc(best.n)+' — '+fShort(best.msu)+' MSU ('+esc(weekLabel(best.s))+')</div>';
+    h+=past.map(k=>{const w=lbWeeks.filter(x=>x.s===k).sort((a,b)=>b.msu-a.msu)[0];return '<div class="lb-row" style="cursor:pointer" onclick="lbSel=\''+esc(k)+'\';lbTab=\'week\';drawBoard()"><div class="lb-rank">🏆</div><div class="lb-who"><strong>'+esc(w.n)+'</strong><small>'+esc(weekLabel(k))+'</small></div><div class="lb-score pos">'+fShort(w.msu)+' MSU</div></div>';}).join('')||'<p style="font-size:.8rem;color:var(--mut);margin-top:8px">Le premier champion apparaîtra à la fin de la semaine.</p>';}
+  liveOut.innerHTML=h;
+}
+const bkSay=(t,m)=>{bkStatus.className='ai-status '+t;bkStatus.textContent=m;bkStatus.style.display='';};
+const post=async body=>(await fetch(ALLY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)})).json();
+const missionCount=()=>Object.values(db.days).reduce((n,d)=>n+(d.missions||[]).length,0);
+function planBackup(){clearTimeout(window.bkTimer);window.bkTimer=setTimeout(()=>{const c=allyCode.value.trim();if(c&&store.getItem('orion_backup_code')===c&&missionCount())backup(false);},5000);}
+async function backup(manual){const code=allyCode.value.trim();if(!code){bkSay('err','❌ Entre ton code membre secret.');return;}if(manual)bkSay('load','⏳ Sauvegarde...');
+  const body={action:'sauver',code,data:JSON.stringify(db),m:missionCount(),ecraser:store.getItem('orion_backup_code')===code};
+  try{let r=await post(body);if(r.existe&&manual){if(!confirm('Une sauvegarde existe déjà ('+r.existe.date+', '+r.existe.m+' missions).\nLa remplacer par les données de cet appareil ('+body.m+' missions) ?')){bkSay('err','Sauvegarde annulée. Utilise « Restaurer » pour la récupérer.');return;}r=await post({...body,ecraser:true});}
+    if(!r.ok||r.data!==undefined){bkSay('err','❌ Sauvegarde refusée : '+(r.erreur||'script Google pas à jour'));return;}
+    store.setItem('orion_backup_code',code);bkSay('ok','☁️ Données sauvegardées à '+new Date().toLocaleTimeString('fr-FR')+' (automatique ensuite)');}
+  catch(e){bkSay('err','❌ Pas de sauvegarde : '+e.message);}}
+async function restoreBackup(){const code=allyCode.value.trim();if(!code){bkSay('err','❌ Entre ton code membre secret.');return;}bkSay('load','⏳ Recherche de ta sauvegarde...');
+  try{const r=await post({action:'restaurer',code});if(!r.ok||!r.data){bkSay('err','❌ '+(r.erreur||'Script Google pas à jour'));return;}const d=JSON.parse(r.data);if(!d.days)throw new Error('sauvegarde illisible');
+    if(!confirm('Remplacer les données de cet appareil par la sauvegarde du '+r.info.date+' ('+r.info.m+' missions) ?')){bkSay('err','Restauration annulée.');return;}
+    store.setItem('orion_backup_code',code);db=d;save();migrate();resetForm();loadCfg();loadDay();renderAll();bkSay('ok','✅ Données restaurées.');}
+  catch(e){bkSay('err','❌ Restauration impossible : '+e.message);}}
+async function syncLiveAlly(){const code=allyCode.value.trim();if(!code){setLiveStatus('err','❌ Entre ton code membre secret.');return;}setLiveStatus('load','⏳ Envoi sur le serveur [BFTP]...');try{const resp=await fetch(ALLY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...getMyTotal(),code,semaines:getMyWeeks()})}),r=await resp.json();if(!r.ok){setLiveStatus('err','❌ Score refusé : '+(r.erreur||'script Google pas encore à jour'));return;}if(!r.n){setLiveStatus('err','⚠️ Envoyé, mais le script Google n\'est pas encore à jour.');return;}setLiveStatus('ok','✅ Score de '+r.n+' synchronisé ! Actualisation...');setTimeout(loadLiveAlly,1200);}catch(e){setLiveStatus('err','❌ Envoi non confirmé : '+e.message);}}
+async function loadLiveAlly(){setLiveStatus('load','⏳ Chargement des records [BFTP]...');try{const[all,wk]=await Promise.all([fetch(ALLY_URL).then(r=>r.json()),fetch(ALLY_URL+'?semaines=1').then(r=>r.json())]);lbAll=cleanRows(all);lbNow=(wk&&wk.courante)||'';lbWeeks=cleanRows(wk&&wk.lignes);drawBoard();setLiveStatus('ok','✅ Classement [BFTP] à jour ('+lbAll.length+' membre'+(lbAll.length>1?'s':'')+').');}catch(e){setLiveStatus('err','❌ Erreur lecture : '+e.message);}}
 let admToken='',admData=null,admBusy=false;
 const admSay=(t,m)=>{admStatus.className='ai-status '+t;admStatus.textContent=m;admStatus.style.display='';};
 async function admCall(body){if(admBusy)return null;admBusy=true;admSay('load','⏳ Patiente...');try{const resp=await fetch(ALLY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}),r=await resp.json();if(!r.ok){if(r.expire)admShow(false);admSay('err','❌ '+(r.erreur||'Refusé'));return null;}if(!r.jeton&&body.action!=='logout'&&!r.membres){admSay('err','❌ Le script Google n\'est pas à jour.');return null;}admSay('ok','✅ Fait');return r;}catch(e){admSay('err','❌ Pas de réponse du serveur : '+e.message);return null;}finally{admBusy=false;}}
@@ -504,13 +550,14 @@ function admRender(){const d=admData,btn=(t,f,c)=>'<button class="btn btn-sm '+(
   const num=(id,v,l)=>'<label style="font-size:.7rem;color:var(--mut)">'+l+'<input type="number" id="'+id+'" value="'+Number(v)+'"></label>';
   let h='<div style="margin-bottom:8px">'+btn('🔄 Actualiser',"admDo('liste')")+btn('Se déconnecter',"admDo('logout')")+'</div><input type="text" id="admNew" maxlength="30" placeholder="Pseudo du nouveau membre" style="margin-bottom:6px">'+btn('➕ Ajouter le membre',"admDo('ajouter',{pseudo:admNew.value})",'btn-gn');
   d.membres.forEach((x,i)=>{const s=x.score;h+='<div style="border-top:1px solid rgba(255,255,255,.12);padding:8px 0;margin-top:8px"><strong>'+esc(x.n)+'</strong> — '+(x.code?'<code>'+esc(x.code)+'</code>':'aucun code')+'<div style="margin-top:6px">'+(x.code?btn('📋 Copier le code','admCopy('+i+')')+btn('🔁 Nouveau code',"admAsk("+i+",'code','Remplacer le code de')"):btn('➕ Donner un code','admAdd('+i+')'))+btn('🗑️ Retirer',"admAsk("+i+",'retirer','Supprimer le membre et le score de')")+'</div>';
-    if(s)h+='<details><summary style="cursor:pointer;font-size:.76rem;margin-top:6px">Score : '+fInt(s.m)+' missions, '+fShort(s.msu)+' MSU — corriger</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+num('a_m'+i,s.m,'Missions')+num('a_s'+i,s.msu,'MSU net')+num('a_a'+i,s.art,'Artefacts')+num('a_p'+i,s.pvp,'PvP')+'</div>'+btn('💾 Enregistrer','admScore('+i+')','btn-gn')+btn('Effacer le score',"admAsk("+i+",'effacer','Effacer le score de')")+'</details>';
+    if(s)h+='<details><summary style="cursor:pointer;font-size:.76rem;margin-top:6px">Score : '+fInt(s.m)+' missions, '+fShort(s.msu)+' MSU — corriger</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">'+num('a_m'+i,s.m,'Missions')+num('a_s'+i,s.msu,'MSU net')+num('a_a'+i,s.art,'Artefacts')+num('a_p'+i,s.pvp,'PvP')+'</div>'+btn('💾 Enregistrer','admScore('+i+')','btn-gn')+btn('Effacer la semaine affichée','admWeek('+i+')')+btn('Effacer le score',"admAsk("+i+",'effacer','Effacer le score de')")+'</details>';
     h+='</div>';});
   const l=d.limites;h+='<details style="margin-top:8px"><summary style="cursor:pointer">⚙️ Limites anti-triche</summary>'+num('admLm',l.msu,'MSU max par mission')+num('admLa',l.art,'Artefacts max par mission')+num('admLj',l.jour,'Missions max par jour')+btn('💾 Enregistrer les limites',"admDo('limites',{msu:+admLm.value,art:+admLa.value,jour:+admLj.value})",'btn-gn')+'</details>';
   h+='<details style="margin-top:8px"><summary style="cursor:pointer">📜 Historique (30 derniers)</summary>'+(d.histo.map(x=>'<div style="font-size:.74rem;padding:4px 0;color:'+(x.res==='OK'?'inherit':'var(--gd)')+'">'+esc(x.date)+' • <strong>'+esc(x.n)+'</strong> • '+fInt(Number(x.m)||0)+' missions, '+fShort(Number(x.msu)||0)+' MSU, '+fInt(Number(x.art)||0)+' art. • '+esc(x.res)+'</div>').join('')||'<div style="font-size:.74rem">Vide</div>')+'</details>';
   admPanel.innerHTML=h;}
+const admWeek=i=>{const s=lbSel||lbNow;if(s)admAsk(i,'semaine','Effacer la '+weekLabel(s)+' de',{s});else admSay('err','Actualise d\'abord le classement.');};
 const admAdd=i=>admDo('ajouter',{pseudo:admData.membres[i].n});
-const admAsk=(i,action,q)=>{const n=admData.membres[i].n;if(confirm(q+' '+n+' ?'))admDo(action,{pseudo:n});};
+const admAsk=(i,action,q,extra)=>{const n=admData.membres[i].n;if(confirm(q+' '+n+' ?'))admDo(action,{pseudo:n,...extra});};
 const admScore=i=>{const v=k=>{const t=document.getElementById(k+i).value;return t===''?null:Number(t);};admDo('score',{pseudo:admData.membres[i].n,m:v('a_m'),msu:v('a_s'),art:v('a_a'),pvp:v('a_p')});};
 const admCopy=i=>navigator.clipboard.writeText(admData.membres[i].code).then(()=>admSay('ok','✅ Code copié'),()=>admSay('err','Copie impossible, recopie-le à la main.'));
 const copyCode=()=>{navigator.clipboard.writeText('[ORION-BFTP:'+btoa(unescape(encodeURIComponent(JSON.stringify(getMyTotal()))))+']');copyMsg.textContent='✅ Code copié !';};
